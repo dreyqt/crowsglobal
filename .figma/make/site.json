@@ -1,5 +1,9 @@
 {
+  "title": "CROWS GLOBAL",
   "description": "Explore CROWS GLOBAL’s dark fantasy MMORPG, browse class and weapon progressions, and access game news, events, rankings, guides, media, and player resources.",
+  "icons": {
+    "icon": "/favicon.png"
+  },
   "robots": {
     "index": false
   },

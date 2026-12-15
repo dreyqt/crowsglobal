@@ -1,5 +1,6 @@
 import { useContext, useEffect, useRef, useState } from 'react'
-import { families, familyIconImage } from './data'
+import { familyIconImage, featuredWeaponByFamily, type ClassFamily } from './data'
+import { useSiteContent } from './site-content'
 import { Art, Eyebrow, Icon, IconPreferences, PageTop, familyIcon, field, pane, primary, secondary, SectionHead, shell, useText } from './ui'
 
 const motifs = ['target','wave','shield','bolt','flame','spark']
@@ -42,27 +43,21 @@ function IconEditor({targets,close}: {targets:IconTarget[];close:()=>void}) {
 }
 export default function Classes({initial=0}: {initial?:number}) {
   const t=useText()
+  const {classes:families}=useSiteContent()
+  const weaponIndexFor=(item:ClassFamily)=>Math.max(0,item.weapons.findIndex(path=>path.name===featuredWeaponByFamily[item.name]))
   const [family,setFamily]=useState(initial)
-  const [weapon,setWeapon]=useState(0)
+  const [weapon,setWeapon]=useState(()=>weaponIndexFor(families[initial] ?? families[0]))
   const [stage,setStage]=useState(0)
-  const [skill,setSkill]=useState(0)
   const [editing,setEditing]=useState(false)
   const current=families[family] ?? families[0]
   const path=current.weapons[weapon] ?? current.weapons[0]
-  const skillLabels=['Weapon attack','Precision','Sweep','Guard','Surge','Impact','Awakening']
-  const skills: {icon:string;image?:string;label:string}[]=path.skillImages?.length
-    ? path.skillImages.map((image,i)=>({icon:'spark',image,label:`Skill ${String(i+1).padStart(2,'0')}`}))
-    : [path.icon,...motifs].map((icon,i)=>({icon,label:skillLabels[i]}))
   const weaponIcon=(name:string)=>`weapon:${current.art}:${name}`
-  const skillIcon=(i:number)=>`skill:${current.art}:${path.name}:${i}`
-  const stageLabel=(i:number)=>i===4?t('Awakening'):`${t('Stage')} 0${i+1}`
   const targets=[
     {id:familyIcon(current.art),icon:current.icon,image:familyIconImage(current),label:`${t('Class')} · ${current.name}`},
     {id:weaponIcon(path.name),icon:path.icon,image:path.image,label:`${t('Weapon')} · ${path.name}`},
-    {id:skillIcon(skill),icon:skills[skill].icon,image:skills[skill].image??(skill===0?path.image:undefined),label:`${t('Skill')} · ${t(skills[skill].label)}`},
   ]
-  function changeFamily(index:number) {setFamily(index);setWeapon(0);setStage(0);setSkill(0)}
-  function changeWeapon(index:number) {setWeapon(index);setStage(0);setSkill(0)}
+  function changeFamily(index:number) {setFamily(index);setWeapon(weaponIndexFor(families[index] ?? families[0]));setStage(0)}
+  function changeWeapon(index:number) {setWeapon(index);setStage(0)}
   return <>
     <PageTop kicker="The class compendium" title="Classes" description="Choose a class family, discover its weapons, and follow your path to Awakening." art="battle"/>
     <div className={`${shell} py-9 sm:py-12`}>
@@ -74,13 +69,16 @@ export default function Classes({initial=0}: {initial?:number}) {
       </div>
       <div className="mt-9">
         <Eyebrow>03 / {t('Progression')}</Eyebrow>
-        <ol aria-label={t('Progression')} className="mt-4 grid gap-2 sm:grid-cols-5">{path.stages.map((s,i)=><li key={s}><button onClick={()=>{setStage(i);setSkill(i===4?skills.length-1:0)}} aria-pressed={stage===i} className={`flex min-h-20 w-full flex-col items-start justify-center gap-1.5 border px-3 py-2.5 text-left ${i===4?'text-gold':''} ${stage===i?'border-gold bg-[#292116]':i===4?'border-[#80663c] bg-[#201a12]':'border-line bg-panel hover:border-gold'}`}><span className="flex items-center gap-1.5 text-xs font-semibold tracking-widest text-gold uppercase"><Icon name={i===4?'spark':'chevron'} asset={path.stageImages?.[i]} size={18}/>{stageLabel(i)}</span><span lang="en" translate="no" className="font-semibold leading-tight">{s}</span></button></li>)}</ol>
+        <ol aria-label={t('Progression')} className="mt-4 grid gap-2 sm:grid-cols-5">{path.stages.map((s,i)=><li key={`${i}-${s}`}><button onClick={()=>setStage(i)} aria-pressed={stage===i} className={`flex min-h-20 w-full items-center gap-3 border px-3 py-2.5 text-left ${i===4?'text-gold':''} ${stage===i?'border-gold bg-[#292116]':i===4?'border-[#80663c] bg-[#201a12]':'border-line bg-panel hover:border-gold'}`}><Icon name={i===4?'spark':'chevron'} asset={path.stageImages?.[i]} size={34}/><span lang="en" translate="no" className="min-w-0 break-words font-semibold leading-tight">{s}</span></button></li>)}</ol>
       </div>
       <div key={`${path.name}-${stage}`} className="mt-7 grid animate-enter items-stretch gap-5 md:grid-cols-[minmax(230px,0.7fr)_minmax(0,1.5fr)]">
-        <div className="relative min-h-[380px] overflow-hidden border border-[#80663c] bg-panel md:min-h-[450px]"><Art name={current.art} alt={`${current.name} · ${t('Artwork')}`} className="absolute inset-0 h-full w-full object-cover object-[center_34%]"/><div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"/><div className="absolute inset-2 border border-gold/40" aria-hidden="true"/><div className="absolute inset-x-4 bottom-5 text-center"><p className="text-sm font-semibold tracking-widest text-gold uppercase">{t(current.role)}</p><p lang="en" translate="no" className="mt-1 font-display text-2xl font-bold">{current.name}</p></div></div>
-        <div className={pane}><Eyebrow><Icon name="spark" asset={path.stageImages?.[stage]} size={20}/>{stageLabel(stage)} / <span lang="en" translate="no">{path.name}</span></Eyebrow><h2 lang="en" translate="no" className="mt-3 font-display text-3xl leading-tight font-bold sm:text-4xl">{path.stages[stage]}</h2><p className="mt-4 max-w-xl leading-7 text-muted">{t(current.description)}</p><p className="mt-2 text-sm text-muted">{t('Concept artwork and illustrative skill previews.')}</p>
-          <div className="mt-6 border-t border-line pt-5"><h3 className="font-display text-xl font-bold">{t('Skills & skill preview')}</h3><div aria-label={t('Skills & skill preview')} className="mt-3 flex flex-wrap gap-2">{skills.map((item,i)=><button key={`${item.label}-${i}`} onClick={()=>setSkill(i)} aria-label={t(item.label)} aria-pressed={i===skill} title={t(item.label)} className={`grid size-12 place-items-center border ${i===skill?'border-gold bg-[#372b1b] text-gold':'border-line bg-ink text-muted hover:border-gold hover:text-gold'}`}><Icon name={item.icon} custom={skillIcon(i)} asset={item.image??(i===0?path.image:undefined)} size={25}/></button>)}</div>
-          <div key={`${path.name}-${skill}`} aria-live="polite" className="mt-4 flex animate-enter flex-wrap items-start gap-4 border border-line bg-ink p-4"><div className="grid size-14 place-items-center border border-line bg-[#251e16] text-gold"><Icon name={skills[skill].icon} custom={skillIcon(skill)} asset={skills[skill].image??(skill===0?path.image:undefined)} size={32}/></div><div className="min-w-[140px] flex-1"><span className="text-xs font-semibold tracking-widest text-gold uppercase">{t('Illustrative preview')}</span><h4 className="mt-1 font-display text-lg font-bold">{t(skills[skill].label)}</h4><p lang="en" translate="no" className="mt-1 leading-6 text-muted">{path.name} · {path.stages[stage]}</p><p className="mt-1 leading-6 text-muted">{t('Official skill footage and effects are not yet available.')}</p></div></div>
+        <div className="relative min-h-[380px] overflow-hidden border border-[#80663c] bg-panel md:min-h-[450px]">{path.stageCharacterVideos?.[stage] ? <video key={path.stageCharacterVideos[stage]} autoPlay loop muted playsInline preload="metadata" poster={path.stageCharacterImages?.[stage] ?? current.image} aria-label={`${path.stages[stage]} · ${current.name}`} className="absolute inset-0 h-full w-full object-cover object-[center_34%]"><source src={path.stageCharacterVideos[stage]} type="video/webm"/><source src={path.stageCharacterVideos[stage]?.replace(/\.webm$/,'.mp4')} type="video/mp4"/></video> : <Art name={current.art} image={path.stageCharacterImages?.[stage] ?? current.image} alt={`${path.stages[stage]} · ${current.name}`} className="absolute inset-0 h-full w-full object-cover object-[center_34%]"/>}<div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"/><div className="absolute inset-2 border border-gold/40" aria-hidden="true"/><div className="absolute inset-x-4 bottom-5 text-center"><p lang="en" translate="no" className="font-display text-2xl font-bold sm:text-3xl">{path.stages[stage]}</p></div></div>
+        <div className={pane}><Eyebrow><Icon name="spark" asset={path.stageImages?.[stage]} size={20}/><span lang="en" translate="no">{path.name}</span></Eyebrow><h2 lang="en" translate="no" className="mt-3 font-display text-3xl leading-tight font-bold sm:text-4xl">{path.stages[stage]}</h2><p className="mt-4 max-w-xl leading-7 text-muted">{t(current.description)}</p>
+          <div className="mt-6 border-t border-line pt-5">
+            <h3 className="font-display text-xl font-bold">{t('Skill Preview')}</h3>
+            <div aria-label={t('Skill Preview')} className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{path.skillPreviews?.map((preview,index)=><article key={preview} className="overflow-hidden border border-line bg-ink transition hover:border-gold">
+              <video autoPlay loop muted playsInline preload="metadata" poster={path.stageCharacterImages?.[stage] ?? current.image} aria-label={`${path.name} skill preview ${index+1}`} className="aspect-video size-full object-cover"><source src={preview} type="video/webm"/><source src={preview.replace(/\.webm$/,'.mp4')} type="video/mp4"/></video>
+            </article>)}</div>
           </div>
         </div>
       </div>

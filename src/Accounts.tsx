@@ -1,19 +1,27 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Art, Eyebrow, Icon, PageTop, field, goldLink, pane, primary, secondary, shell, useText } from './ui'
 
 export function Label({name,children}: {name:string;children:ReactNode}) {
   const t=useText()
   return <label className="grid gap-1.5 font-medium">{t(name)}{children}</label>
 }
-export function AccountForm({path,setSession,go}: {path:string;setSession:(value:string)=>void;go:(to:string)=>void}) {
+export function AccountForm({path,setSession,go,modal=false,onClose}: {path:string;setSession:(value:string)=>void;go:(to:string)=>void;modal?:boolean;onClose?:()=>void}) {
   const t=useText()
   const register=path==='/register'
   const reset=path==='/forgot-password'
   const title=register?'Register':reset?'Forgot password?':'Login'
+  const dialog=useRef<HTMLDialogElement>(null)
   const [show,setShow]=useState(false)
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
   const [success,setSuccess]=useState(false)
+  useEffect(()=>{
+    const element=dialog.current
+    if(!modal||!register||!element)return
+    const previous=document.activeElement instanceof HTMLElement?document.activeElement:null
+    element.showModal()
+    return ()=>{element.close();previous?.focus()}
+  },[modal,register])
   async function submit(e:FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setMessage('')
@@ -31,10 +39,7 @@ export function AccountForm({path,setSession,go}: {path:string;setSession:(value
     setMessage(reset?'Reset form validated. No email was sent.':register?'Registration form validated. No real account was created.':'Demo session ready. No credentials were checked against an account service.')
     if(!reset)setSession(username)
   }
-  return <section className="relative isolate min-h-[660px] overflow-hidden">
-    <Art name="hero" className="absolute inset-0 -z-20 h-full w-full object-cover object-center"/>
-    <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#0b0b0cfa,#0b0b0cc2_55%,#0b0b0c59)]"/>
-    <div className={`${shell} py-12 sm:py-16`}><div className={`${pane} max-w-lg`}>
+  const formContent=<div className={`${pane} max-w-lg`}>
       <Eyebrow>{t('Account portal')} · {t('Demo')}</Eyebrow><h1 className="mt-3 font-display text-4xl font-bold">{t(title)}</h1>
       <p className="mt-3 leading-6 text-muted">{t('Use sample details. This preview does not affect real accounts.')}</p>
       {!success&&<form onSubmit={submit} onInvalid={e=>{const input=e.target as HTMLInputElement;input.setCustomValidity(t(input.validity.valueMissing?'Complete this field.':'Check this field.'));}} onInput={e=>(e.target as HTMLInputElement).setCustomValidity?.('')} className="mt-6 grid gap-4">
@@ -46,9 +51,17 @@ export function AccountForm({path,setSession,go}: {path:string;setSession:(value
         <button disabled={busy} className={primary}>{t(busy?'Validating…':reset?'Send request':title)}<Icon name="arrow" size={16}/></button>
       </form>}
       {message&&<p role={success?'status':'alert'} className={`mt-5 border border-line p-3 ${success?'text-gold':'text-[#ffa995]'}`}>{t(message)}</p>}
-      {success&&!reset&&<button onClick={()=>go('/account')} className={`${primary} mt-4`}>{t('Continue')} <Icon name="arrow" size={16}/></button>}
+      {success&&!reset&&<button onClick={()=>{onClose?.();go('/account')}} className={`${primary} mt-4`}>{t('Continue')} <Icon name="arrow" size={16}/></button>}
       <a href={register||reset?'/login':'/register'} className={`${goldLink} mt-3`}>{t(register||reset?'Login':'Register')} <Icon name="chevron" size={14}/></a>
-    </div></div>
+    </div>
+  if(modal&&register)return <dialog ref={dialog} aria-label={t('Register')} onCancel={event=>{event.preventDefault();onClose?.()}} onClick={event=>{if(event.target===event.currentTarget)onClose?.()}} className="m-auto max-h-[90vh] w-[min(92vw,560px)] overflow-y-auto border border-[#766344] bg-[#111113] p-0 text-ivory shadow-2xl backdrop:bg-black/80">
+    <div className="flex justify-end border-b border-line px-3 py-2"><button type="button" onClick={onClose} aria-label={t('Close')} className="grid size-11 place-items-center text-gold hover:bg-[#292116]"><Icon name="close"/></button></div>
+    <div className="p-5 sm:p-7">{formContent}</div>
+  </dialog>
+  return <section className="relative isolate min-h-[660px] overflow-hidden">
+    <Art name="hero" className="absolute inset-0 -z-20 h-full w-full object-cover object-center"/>
+    <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#0b0b0cfa,#0b0b0cc2_55%,#0b0b0c59)]"/>
+    <div className={`${shell} py-12 sm:py-16`}>{formContent}</div>
   </section>
 }
 const sections=[['Overview','/account','user'],['Player profile','/account/profile','shield'],['Account information','/account/information','mail'],['Account security','/account/security','lock'],['Password management','/account/password','lock'],['Linked accounts','/account/linked','globe'],['Account settings','/account/settings','spark'],['Characters','/characters','blades']]
