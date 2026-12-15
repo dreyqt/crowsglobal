@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #0b0b0c;
+  --color-panel: #131315;
+  --color-line: #302b24;
+  --color-gold: #d2af72;
+  --color-ivory: #f1ece2;
+  --color-muted: #b5ada2;
+  --font-display: 'Cinzel', Georgia, 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Thai', serif;
+  --font-sans: 'Inter', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Thai', sans-serif;
+  --animate-enter: enter 480ms ease-out both;
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body { @apply bg-ink text-ivory font-sans text-sm; }
+  button:not(:disabled), summary { cursor: pointer; }
+  ::selection { background: #d2af72; color: #0b0b0c; }
+  :lang(ko) { font-family: 'Noto Sans KR', sans-serif; }
+  :lang(zh-CN) { font-family: 'Noto Sans SC', sans-serif; }
+  :lang(th) { font-family: 'Noto Sans Thai', sans-serif; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
