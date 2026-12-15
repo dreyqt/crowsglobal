@@ -25,13 +25,14 @@ export type SiteContent = {
 }
 
 const storageKey = 'crows.site-content.v1'
+export const defaultDiscordUrl = 'https://discord.gg/BYnUGdy9GD'
 export const emptySiteContent: SiteContent = {
   news: [],
   events: [],
   downloadLinks: { pc: '', mobile: '' },
   products: [],
   rates: { experience: 'TBA', drop: 'TBA', gold: 'TBA', weaponMastery: 'TBA' },
-  discordUrl: '',
+  discordUrl: defaultDiscordUrl,
   classes: families,
   siteImages: {},
 }
@@ -116,6 +117,7 @@ export function readSiteContent(): { content: SiteContent; warning: string } {
       content: {
         ...emptySiteContent,
         ...value,
+        discordUrl: isPublicUrl(value.discordUrl) ? value.discordUrl : defaultDiscordUrl,
         classes: Array.isArray(value.classes) ? mergeCurrentClassAssets(value.classes) : families,
         siteImages: isSiteImages(value.siteImages) ? value.siteImages : {},
       } as SiteContent,

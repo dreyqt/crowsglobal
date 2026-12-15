@@ -4,7 +4,7 @@ import { RankingPreview } from './Rankings'
 import Classes from './Classes'
 import { familyIconImage, featuredWeaponByFamily, locales } from './data'
 import Pages from './Pages'
-import { isPublicUrl, readSiteContent, SiteContentContext, type SiteContent } from './site-content'
+import { defaultDiscordUrl, isPublicUrl, readSiteContent, SiteContentContext, type SiteContent } from './site-content'
 import { Art, Eyebrow, Icon, IconPreferences, Locale, Logo, SectionHead, familyIcon, goldLink, primary, secondary, shell, useText } from './ui'
 
 type NavLink = { name:string; to:string; icon:string }
@@ -131,7 +131,7 @@ function DownloadModal({open,onClose,notice,setNotice,downloadLinks,showDetails}
   </dialog>
 }
 
-const homeSlide = {art:'hero', kicker:'The dark fantasy MMORPG', first:'Rise from', last:'the shadows', body:'Enter a dark fantasy world of steel, shadow, and legend. Choose your weapon. Forge your legacy.', cta:'Register now'}
+const homeSlide = {art:'hero', kicker:'The call of the crows', first:'Stand tall.', last:'Conquer all.', body:'Gather your allies, unleash your power, and shape the fate of a world forged through war. Your destiny begins in CROWS GLOBAL.', cta:'Register now'}
 function Home({onDownload,onRegister,content}: {onDownload:(showDetails:boolean)=>void;onRegister:()=>void;content:SiteContent}) {
   const t=useText()
   const item=homeSlide
@@ -152,7 +152,7 @@ function Home({onDownload,onRegister,content}: {onDownload:(showDetails:boolean)
       <div className={`${shell} relative flex min-h-[600px] flex-col justify-center pt-10 pb-30 sm:min-h-[644px] sm:pt-1 sm:pb-16`}>
         <div className="animate-enter">
           <div className="flex items-center gap-3 text-sm font-semibold tracking-[.22em] text-gold uppercase"><span aria-hidden="true" className="h-px w-9 bg-gold"/>{t(item.kicker)}</div>
-          <h1 className="mt-6 max-w-[850px] font-display text-[clamp(2.65rem,6.15vw,6.4rem)] leading-[.99] font-extrabold tracking-[-.04em] uppercase"><span className="block text-ivory">{t(item.first)}</span><span className="mt-1 block text-gold">{t(item.last)}</span></h1>
+          <h1 className="mt-6 max-w-[850px] font-display text-[clamp(2.25rem,5vw,5rem)] leading-[.99] font-extrabold tracking-[-.04em] uppercase"><span className="block text-ivory">{t(item.first)}</span><span className="mt-1 block text-gold">{t(item.last)}</span></h1>
           <p className="mt-6 max-w-[430px] text-base leading-7 text-[#d4ccc0]">{t(item.body)}</p>
           <div className="mt-8 flex flex-wrap gap-3"><button type="button" onClick={onRegister} className={`${primary} uppercase`}>{t(item.cta)}<Icon name="arrow" size={17}/></button><button type="button" onClick={()=>onDownload(true)} className={`${secondary} uppercase`}><Icon name="download" size={17}/>{t('Download game')}</button></div>
         </div>
@@ -208,8 +208,8 @@ function Footer({content,onDownload,onRegister}: {content:SiteContent;onDownload
     {title:'Account',links:[{label:'Create an Account',to:'/register'},{label:'Log in',to:'/login'},{label:'Forgot Password',to:'/forgot-password'}]},
     {title:'HELP',links:[{label:'Support',to:'/support'},{label:'FAQ',to:'/support'},{label:'Terms of Use',to:'/terms'},{label:'Privacy',to:'/privacy'}]},
   ]
-  const discordHref=isPublicUrl(content.discordUrl)?content.discordUrl:'/community'
-  const externalDiscord=isPublicUrl(content.discordUrl)
+  const discordHref=isPublicUrl(content.discordUrl)?content.discordUrl:defaultDiscordUrl
+  const externalDiscord=isPublicUrl(discordHref)
   return <footer className="bg-[#101011]">
     <div className={`${shell} grid gap-7 py-11 sm:grid-cols-2 md:grid-cols-[minmax(0,3fr)_repeat(3,minmax(0,1fr))] md:gap-5`}>
       <div>

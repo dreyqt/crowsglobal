@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from 'react'
 import { AccountForm, Dashboard } from './Accounts'
 import RankingsPage from './Rankings'
 import { features, guides, type Story } from './data'
-import { isPublicUrl, useSiteContent, type SiteContent } from './site-content'
+import { defaultDiscordUrl, isPublicUrl, useSiteContent, type SiteContent } from './site-content'
 import { Art, Eyebrow, Filters, Icon, Lightbox, Locale, PageTop, SectionHead, StoryCard, goldLink, pane, primary, secondary, shell, useText } from './ui'
 
 const archives: Record<string,{title:string;description:string;art:string;categories?:string[]}> = {
@@ -119,8 +119,8 @@ const faqs=[
 function Support() {
   const t=useText()
   const {discordUrl}=useSiteContent()
-  const discordHref=isPublicUrl(discordUrl)?discordUrl:'/community'
-  const externalDiscord=isPublicUrl(discordUrl)
+  const discordHref=isPublicUrl(discordUrl)?discordUrl:defaultDiscordUrl
+  const externalDiscord=isPublicUrl(discordHref)
   return <><PageTop kicker="We're here to help" title="Support" description="Find answers about accounts, setup, and game support."/><section className="bg-[#eee9de] text-[#171615]">
     <div className={`${shell} py-12 sm:py-16`}>
       <div className="mx-auto max-w-[820px]">
@@ -140,11 +140,11 @@ function Support() {
           <div className="grid gap-3 sm:grid-cols-2">
             <a href="mailto:contact@crowsgloba.com" className="flex min-h-[76px] items-center gap-4 border border-[#d5ccbd] bg-[#f7f3ea] px-5 py-4 transition hover:border-[#ad7b2c]">
               <Icon name="mail" size={23} className="text-[#a9792b]"/>
-              <span><span className="block text-xs tracking-[.18em] text-[#6d665c] uppercase">Email</span><span className="mt-1 block font-medium">contact@crowsgloba.com</span></span>
+              <span><span className="block text-xs tracking-[.18em] text-[#6d665c] uppercase">{t('Email')}</span><span className="mt-1 block font-medium">contact@crowsgloba.com</span></span>
             </a>
             <a href={discordHref} target={externalDiscord?'_blank':undefined} rel={externalDiscord?'noreferrer':undefined} className="flex min-h-[76px] items-center gap-4 border border-[#d5ccbd] bg-[#f7f3ea] px-5 py-4 transition hover:border-[#ad7b2c]">
-              <Icon name="wave" size={23} className="text-[#a9792b]"/>
-              <span><span className="block text-xs tracking-[.18em] text-[#6d665c] uppercase">Discord</span><span className="mt-1 block font-medium">{t('Talk to the team')}</span></span>
+              <Icon name="discord" size={23} className="text-[#a9792b]"/>
+              <span><span className="block text-xs tracking-[.18em] text-[#6d665c] uppercase">{t('Discord')}</span><span className="mt-1 block font-medium">{t('Talk to the team')}</span></span>
             </a>
           </div>
         </div>
