@@ -20,13 +20,20 @@ const headerNav: readonly NavEntry[] = [
 function Header({path,locale,setLocale,onDownload}: {path:string;locale:string;setLocale:(s:string)=>void;onDownload:(showDetails:boolean)=>void}) {
   const [open,setOpen]=useState(false)
   const [popup,setPopup]=useState<string|null>(null)
+  const [scrolled,setScrolled]=useState(()=>window.scrollY>0)
   const header=useRef<HTMLElement>(null)
   const mobileToggle=useRef<HTMLButtonElement>(null)
   const languageToggle=useRef<HTMLButtonElement>(null)
   const t=useText()
   const languages=popup==='language'
+  const isHome=path==='/'
   const active=(to:string)=>path===to||(to!=='/'&&(path.startsWith(`${to}/`)||path.startsWith(`${to}?`)))
   const closePopup=(id:string)=>setPopup(current=>current===id?null:current)
+  useEffect(()=>{
+    const updateScroll=()=>setScrolled(window.scrollY>0)
+    window.addEventListener('scroll',updateScroll,{passive:true})
+    return ()=>window.removeEventListener('scroll',updateScroll)
+  },[])
   useEffect(()=>{setOpen(false);setPopup(null)},[path])
   useEffect(()=>{
     const dismiss=(event:PointerEvent)=>{
@@ -62,7 +69,7 @@ function Header({path,locale,setLocale,onDownload}: {path:string;locale:string;s
       </div>
     })
   }
-  return <header ref={header} className="relative z-20 border-b border-[#89714b38] bg-[#0c0c0deF]">
+  return <header ref={header} className={`${isHome?'fixed inset-x-0 top-0':'sticky top-0'} z-50 border-b transition-colors duration-200 ${scrolled?'border-[#89714b38] bg-[#0c0c0deF]':'border-transparent bg-transparent'}`}>
     <div className={`${shell} flex min-h-[74px] items-center justify-between gap-4 max-[360px]:gap-2 max-[360px]:px-3`}>
       <Logo/>
       <nav aria-label={t('Navigation')} className="hidden items-stretch justify-center gap-[clamp(1rem,2vw,2.25rem)] self-stretch min-[1100px]:flex">{renderNav(false)}</nav>
