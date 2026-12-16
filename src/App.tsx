@@ -141,9 +141,9 @@ function Home({onDownload,onRegister,content}: {onDownload:(showDetails:boolean)
   ].slice(0,3)
   const rates=[
     ['EXPERIENCE RATE',content.rates.experience],
+    ['WEAPON MASTERY',content.rates.weaponMastery],
     ['DROP RATE',content.rates.drop],
     ['GOLD RATE',content.rates.gold],
-    ['WEAPON MASTERY',content.rates.weaponMastery],
   ]
   return <>
     <section aria-label={t('Featured')} className="relative isolate overflow-hidden border-b border-[#695337]">
