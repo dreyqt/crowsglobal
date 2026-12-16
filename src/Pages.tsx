@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react'
+import { useContext, useEffect, useState, type ReactNode } from 'react'
 import { AccountForm, Dashboard } from './Accounts'
 import RankingsPage from './Rankings'
 import { features, guides, type Story } from './data'
@@ -108,48 +108,116 @@ function Webshop({products}: {products:SiteContent['products']}) {
     </section>
   </>
 }
-const faqs=[
-  ['How do I create my account?','Account registration will be available when official account services launch. This preview does not create an account.'],
-  ['I forgot my password. What now?','Password recovery is not connected to an email service yet. Official recovery instructions will be shared when accounts are available.'],
-  ['Is the game free?','Pricing and access details have not been announced. Please check the official community channels for updates.'],
-  ['The launcher does not open or is blocked.','The official launcher and troubleshooting guide are not available yet. Check back when the client is released.'],
-  ['Will my PC run the game?','Minimum and recommended PC requirements have not been published yet.'],
-  ['I found a bug or a cheater.','Official reporting instructions have not been announced. The contact links below can be used to reach the team.'],
+function MobileRequirements() {
+  const t=useText()
+  const requirements=[
+    ['Operating system','Android 7 or above','iOS 16 or above'],
+    ['Memory','4 GB','4 GB'],
+    ['Processor','Snapdragon 820 (Adreno 530) or Exynos 8895 (Mali-G71)','A13 Bionic'],
+    ['Phone','Galaxy S8 or above (Exynos 9)','iPhone 11 or above'],
+    ['Tablet','Galaxy Tab S3 / Galaxy Tab A10.1','iPad (7th generation)'],
+  ]
+  return <div className="overflow-x-auto">
+    <p className="mb-2 text-sm text-muted">{t('Recommended minimum specifications:')}</p>
+    <table className="w-full min-w-[400px] border-collapse text-left text-xs">
+      <thead><tr className="border-b border-line text-gold"><th scope="col" className="p-2">{t('Category')}</th><th scope="col" className="p-2">Android</th><th scope="col" className="p-2">iOS</th></tr></thead>
+      <tbody>{requirements.map(([category,android,ios])=><tr key={category} className="border-b border-line last:border-0"><th scope="row" className="p-2 font-semibold text-ivory">{t(category)}</th><td className="p-2 leading-5 text-muted">{android}</td><td className="p-2 leading-5 text-muted">{ios}</td></tr>)}</tbody>
+    </table>
+  </div>
+}
+type SupportFaq={category:string;question:string;answer:string|ReactNode}
+const faqs:SupportFaq[]=[
+  {category:'Account',question:'How do I create my account?',answer:'Account registration will be available when official account services launch. This preview does not create an account.'},
+  {category:'Account',question:'I forgot my password. What now?',answer:'Password recovery is not connected to an email service yet. Official recovery instructions will be shared when accounts are available.'},
+  {category:'Game information',question:'Is the game free?',answer:'Pricing and access details have not been announced. Please check the official community channels for updates.'},
+  {category:'Installation / Launch',question:'The launcher does not open or is blocked.',answer:'The official launcher and troubleshooting guide are not available yet. Check back when the client is released.'},
+  {category:'System requirements',question:'Will my PC run the game?',answer:'Full PC system requirements have not been published yet. CROWS GLOBAL requires a 64-bit processor environment.'},
+  {category:'Player reports',question:'I found a bug or a cheater.',answer:'Official reporting instructions have not been announced. The contact links below can be used to reach the team.'},
+  {category:'System (PC)',question:'How do I turn off Sleep Mode?',answer:'Open Menu > Settings > Functions > Convenience, then turn Sleep Mode off.'},
+  {category:'System (PC)',question:'How do I switch between fullscreen and windowed mode?',answer:'Press Alt + Enter to switch from fullscreen to windowed mode. You can also adjust the display under Menu > Environment > Graphic.'},
+  {category:'Installation / Launch (PC)',question:'Where can I check my PC system information?',answer:'Open the Windows Start menu, select Settings > System > Information, and check your Windows version, processor, installed RAM, and system type. CROWS GLOBAL requires a 64-bit processor environment.'},
+  {category:'Installation / Launch (PC)',question:'How do I install and play CROWS GLOBAL on PC?',answer:'Select Download, install the official launcher, and run the PC client that suits your system settings. An installation guide will be added here when available.'},
+  {category:'Installation / Launch (Mobile)',question:'What are the recommended mobile settings for CROWS GLOBAL?',answer:<MobileRequirements/>},
 ]
 function Support() {
   const t=useText()
   const {discordUrl}=useSiteContent()
   const discordHref=isPublicUrl(discordUrl)?discordUrl:defaultDiscordUrl
   const externalDiscord=isPublicUrl(discordHref)
-  return <><PageTop kicker="We're here to help" title="Support" description="Find answers about accounts, setup, and game support."/><section className="bg-[#eee9de] text-[#171615]">
-    <div className={`${shell} py-12 sm:py-16`}>
-      <div className="mx-auto max-w-[820px]">
-        <div className="mb-6 text-center"><p className="text-xs font-bold tracking-[.2em] text-[#9a6b22] uppercase">{t('Help center')}</p><h2 className="mt-2 font-condensed text-3xl font-extrabold tracking-wide uppercase sm:text-4xl">{t('Frequently asked questions')}</h2></div>
-        <div className="border-y border-[#cfc7b8] bg-[#f7f3ea]">
-          {faqs.map(([question,answer],index)=><details key={question} className="group border-b border-[#d5cdbf] last:border-0">
-            <summary className="flex min-h-[68px] list-none items-center gap-4 px-4 py-4 marker:content-none [&::-webkit-details-marker]:hidden sm:px-6">
-              <span className="w-7 shrink-0 font-mono text-xs font-semibold tracking-wider text-[#a9792b]">{String(index+1).padStart(2,'0')}</span>
-              <span className="min-w-0 flex-1 font-condensed text-lg font-extrabold italic uppercase leading-tight sm:text-xl">{t(question)}</span>
-              <span aria-hidden="true" className="ml-3 shrink-0 font-sans text-2xl font-normal transition-transform group-open:rotate-45">+</span>
-            </summary>
-            <p className="pb-5 pl-16 pr-6 leading-6 text-[#5b564e]">{t(answer)}</p>
-          </details>)}
-        </div>
-        <div className="mt-12">
-          <h2 className="mb-4 font-condensed text-3xl font-extrabold italic uppercase sm:text-4xl">{t('Contact')}</h2>
+  return <><PageTop kicker="We're here to help" title="Support" description="Find answers about accounts, setup, and game support."/><section className="relative isolate overflow-hidden border-b border-line bg-ink">
+    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_12%_12%,#3b2b174d,transparent_38%),linear-gradient(135deg,#111113,#0b0b0c_62%)]"/>
+    <div className={`${shell} py-10 sm:py-14`}>
+      <div className="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+        <p className="flex items-center gap-2 text-xs font-semibold tracking-[.2em] text-gold uppercase"><Icon name="shield" size={17}/>{t('CROWS GLOBAL · Player care')}</p>
+        <span className="font-mono text-xs tracking-widest text-muted">HELP DESK / 01</span>
+      </div>
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.65fr)_minmax(280px,.75fr)]">
+        <div>
+          <div className="mb-5 flex items-end justify-between gap-4"><div><p className="text-xs font-semibold tracking-[.18em] text-muted uppercase">{t('Quick answers')}</p><h2 className="mt-2 font-display text-2xl font-bold uppercase sm:text-3xl">{t('Frequently asked questions')}</h2></div><span className="hidden font-mono text-sm text-gold sm:block">{String(faqs.length).padStart(2,'0')} / FAQ</span></div>
           <div className="grid gap-3 sm:grid-cols-2">
-            <a href="mailto:contact@crowsgloba.com" className="flex min-h-[76px] items-center gap-4 border border-[#d5ccbd] bg-[#f7f3ea] px-5 py-4 transition hover:border-[#ad7b2c]">
-              <Icon name="mail" size={23} className="text-[#a9792b]"/>
-              <span><span className="block text-xs tracking-[.18em] text-[#6d665c] uppercase">{t('Email')}</span><span className="mt-1 block font-medium">contact@crowsgloba.com</span></span>
-            </a>
-            <a href={discordHref} target={externalDiscord?'_blank':undefined} rel={externalDiscord?'noreferrer':undefined} className="flex min-h-[76px] items-center gap-4 border border-[#d5ccbd] bg-[#f7f3ea] px-5 py-4 transition hover:border-[#ad7b2c]">
-              <Icon name="discord" size={23} className="text-[#a9792b]"/>
-              <span><span className="block text-xs tracking-[.18em] text-[#6d665c] uppercase">{t('Discord')}</span><span className="mt-1 block font-medium">{t('Talk to the team')}</span></span>
-            </a>
+            {faqs.map(({category,question,answer},index)=><details key={question} className="group border border-line bg-panel/80 transition hover:border-[#766344] open:border-[#766344]">
+              <summary className="flex min-h-[82px] list-none items-center gap-3 px-3 py-3 marker:content-none [&::-webkit-details-marker]:hidden">
+                <span className="grid size-8 shrink-0 place-items-center border border-line bg-ink font-mono text-xs text-gold">{String(index+1).padStart(2,'0')}</span>
+                <span className="min-w-0 flex-1"><span className="block text-[10px] font-semibold tracking-[.12em] text-gold uppercase">{t(category)}</span><span className="mt-1 block font-semibold leading-5">{t(question)}</span></span>
+                <span aria-hidden="true" className="shrink-0 font-sans text-xl text-gold transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <div className="border-t border-line px-4 py-4 pl-14 leading-6 text-muted">{typeof answer==='string'?<p>{t(answer)}</p>:answer}</div>
+            </details>)}
           </div>
         </div>
+        <aside className="relative overflow-hidden border border-[#766344] bg-[#171511] p-5 sm:p-7">
+          <div aria-hidden="true" className="absolute -top-14 -right-12 size-48 rotate-12 border border-[#766344]/40"/>
+          <div className="relative">
+            <p className="text-xs font-semibold tracking-[.2em] text-gold uppercase">{t('Direct line')}</p>
+            <h2 className="mt-3 font-display text-2xl font-bold uppercase">{t('Contact the team')}</h2>
+            <p className="mt-3 leading-6 text-muted">{t('For help that is not covered above, reach our team through one of these channels.')}</p>
+            <div className="mt-6 grid gap-3">
+              <a href="mailto:contact@crowsglobal.com" className="group flex min-h-[76px] items-center gap-4 border border-line bg-ink px-4 py-3 transition hover:border-gold">
+                <span className="grid size-11 shrink-0 place-items-center border border-line text-gold"><Icon name="mail" size={22}/></span>
+                <span className="min-w-0"><span className="block text-xs tracking-[.16em] text-muted uppercase">{t('Email')}</span><span className="mt-1 block break-all font-semibold group-hover:text-gold">contact@crowsglobal.com</span></span>
+              </a>
+              <a href={discordHref} target={externalDiscord?'_blank':undefined} rel={externalDiscord?'noreferrer':undefined} className="group flex min-h-[76px] items-center gap-4 border border-line bg-ink px-4 py-3 transition hover:border-gold">
+                <span className="grid size-11 shrink-0 place-items-center border border-line text-gold"><Icon name="discord" size={22}/></span>
+                <span><span className="block text-xs tracking-[.16em] text-muted uppercase">{t('Discord')}</span><span className="mt-1 block font-semibold group-hover:text-gold">{t('Talk to the team')}</span></span>
+              </a>
+            </div>
+            <p className="mt-6 border-t border-line pt-4 font-mono text-xs tracking-wide text-muted">{t('CROWS GLOBAL SUPPORT · Here to help')}</p>
+          </div>
+        </aside>
       </div>
     </div>
+  </section></>
+}
+const privacySections=[
+  ['Information we collect','This website is currently a preview. Its login and registration forms do not create real accounts or send credentials to a CROWS GLOBAL account service, and this preview does not accept payments. Language, icon, and site-content preferences may be stored in your browser. The website host and Google Fonts may receive technical connection details such as your IP address and browser information when serving pages.'],
+  ['How information is used','We use browser preferences to display the site as selected and technical connection data to deliver and protect the website. If official game accounts or purchases are introduced, account email and name, character or gameplay data, purchase records, IP addresses, and login or payment timestamps may be used to provide those services, recover accounts, fulfill purchases, and prevent fraud. We will update this notice before those services collect data.'],
+  ['Cookies and third parties','This preview stores preferences in browser local storage; it does not use advertising or analytics cookies in the app. Google Fonts is loaded from Google, and email and Discord links open third-party services. Those providers handle information under their own privacy notices. Hosting providers may process technical request data to operate the site.'],
+  ['Sharing and retention','We do not sell personal information. We may share limited technical data with providers needed to operate the website or when required by law. Browser preferences remain until you clear this site’s local storage. Records held by your email, Discord, or internet providers are subject to their own retention practices.'],
+  ['Your choices and contact','You can remove saved site preferences by clearing this website’s storage in your browser. For privacy questions or requests concerning messages you send to us, contact contact@crowsglobal.com. Rights and response requirements depend on the law that applies to you.'],
+]
+const termsSections=[
+  ['The service','The current CROWS GLOBAL website is a preview. Its login, registration, and password-recovery forms are demonstrations only; they do not create a game account, provide game access, or process purchases. These terms will be updated before real account or purchase services launch.'],
+  ['Accounts and security','When official accounts are available, keep your password secure and do not share it. The team will never ask you to disclose your password. Multiple accounts are permitted only where the official server rules allow them.'],
+  ['Fair play and conduct','When game services are available, cheats, bots, macros, modified game files, and exploiting bugs are prohibited. Harassment, threats, hate speech, and scams on official game channels are also prohibited. We may restrict or suspend access to protect players or the service, subject to applicable law.'],
+  ['Items and purchases','The current preview does not sell or deliver game items. If purchases become available, prices, delivery, and applicable cancellation or refund terms will be shown before purchase. Virtual items, characters, and currency have no cash value outside the game and may only be used or transferred as the game rules allow. Nothing here removes rights that cannot be waived under applicable law.'],
+  ['Availability and changes','The service may be unavailable for maintenance, updates, or technical issues. Progress may be reset during tests; we will provide notice where practical. We may update these terms by publishing a revised version here, and will provide any additional notice required by law.'],
+  ['Contact','Questions about these terms can be sent to contact@crowsglobal.com. These terms do not limit any mandatory rights or protections available under the laws that apply to you.'],
+]
+function LegalPage({path}: {path:string}) {
+  const t=useText()
+  const privacy=path==='/privacy'
+  const title=privacy?'Privacy Policy':'Terms of Service'
+  const sections=privacy?privacySections:termsSections
+  return <><PageTop kicker="Portal information" title={title} description={privacy?'How this website preview handles information and your choices.':'The rules for using the CROWS GLOBAL website preview and future game services.'}/><section className={`${shell} py-9 sm:py-12`}>
+    <p className={`${pane} mb-5 leading-6 text-muted`}>{t('These terms describe the current website preview. The account, gameplay, and purchase sections apply only if those services are launched, and the policies will be updated to reflect their actual operation.')}</p>
+    <div className="grid gap-3 sm:grid-cols-2">
+      {sections.map(([heading,body],index)=><article key={heading} className="border border-line bg-panel p-4 sm:p-5">
+        <p className="font-mono text-xs tracking-widest text-gold">{String(index+1).padStart(2,'0')} / {t(privacy?'Privacy':'Terms')}</p>
+        <h2 className="mt-2 font-display text-lg font-bold">{t(heading)}</h2>
+        <p className="mt-2 leading-6 text-muted">{t(body)}</p>
+      </article>)}
+    </div>
+    <p className="mt-5 text-xs text-muted">{t('Last updated')}: 16 December 2026</p>
   </section></>
 }
 function Missing({onDownload}:{onDownload:(showDetails:boolean)=>void}) {
@@ -194,7 +262,7 @@ export default function Pages({path,session,setSession,go,content,onDownload}: {
     case '/webshop':return <Webshop products={content.products}/>
     case '/support':return <Support/>
     case '/login':case '/forgot-password':return <AccountForm {...{path,setSession,go}}/>
-    case '/terms':case '/privacy':return <><PageTop kicker="Portal information" title={path==='/terms'?'Terms of Service':'Privacy Policy'} description="Official legal text is awaiting publication."/><section className={`${shell} py-10`}><div className={pane}><p className="leading-7 text-muted">{t(path==='/terms'?'This preview does not provide a game account, downloadable client, or game services. Acceptance in the registration demo is for testing the form only.':'Language and icon preferences stay in this browser. Demo account names stay in memory for the current session. Credentials and support submissions are not sent to a server.')}</p></div></section></>
+    case '/terms':case '/privacy':return <LegalPage path={path}/>
     default:return <Missing onDownload={onDownload}/>
   }
 }

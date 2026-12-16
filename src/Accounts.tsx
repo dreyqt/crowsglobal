@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Art, Eyebrow, Icon, PageTop, field, goldLink, pane, primary, secondary, shell, useText } from './ui'
 
+const disposableEmailDomains = new Set([
+  '10minutemail.com','10minutemail.net','10minutemail.org','20minutemail.com','33mail.com','dispostable.com',
+  'emailondeck.com','fakeinbox.com','getnada.com','guerrillamail.com','guerrillamail.net','guerrillamail.org',
+  'inboxkitten.com','maildrop.cc','mailinator.com','mailnesia.com','mintemail.com','mohmal.com',
+  'mytemp.email','sharklasers.com','temp-mail.org','tempail.com','tempmail.com','tempmail.net','tempmailo.com',
+  'throwawaymail.com','trashmail.com','yopmail.com','yopmail.fr','yopmail.net',
+])
+
 export function Label({name,children}: {name:string;children:ReactNode}) {
   const t=useText()
   return <label className="grid gap-1.5 font-medium">{t(name)}{children}</label>
@@ -17,19 +25,24 @@ export function AccountForm({path,setSession,go,modal=false,onClose}: {path:stri
   const [success,setSuccess]=useState(false)
   useEffect(()=>{
     const element=dialog.current
-    if(!modal||!register||!element)return
+    if(!modal||!element)return
     const previous=document.activeElement instanceof HTMLElement?document.activeElement:null
     element.showModal()
     return ()=>{element.close();previous?.focus()}
-  },[modal,register])
+  },[modal,path])
   async function submit(e:FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setMessage('')
     const data=new FormData(e.currentTarget)
     const username=String(data.get('username') ?? '').trim()
+    const email=String(data.get('email') ?? '').trim().toLowerCase()
     const password=String(data.get('password') ?? '')
+    const domain=email.split('@').pop() ?? ''
+    if(register && [...disposableEmailDomains].some(blocked=>domain===blocked||domain.endsWith(`.${blocked}`))) {
+      setMessage('Please use a valid email address. Temporary email services are not accepted.')
+      return
+    }
     if(register && (!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(password)||password!==data.get('confirm'))) {setMessage('Use at least 8 characters, including a letter and a number. The passwords must match.');return}
-    if(register && String(data.get('verification')).trim()!=='7') {setMessage('Verification answer is incorrect. Try again.');return}
     if(!reset&&!username) {setMessage('Enter your username or email.');return}
     if(!reset&&!register&&password.length<8) {setMessage('A preview password must contain at least 8 characters.');return}
     setBusy(true)
@@ -46,7 +59,7 @@ export function AccountForm({path,setSession,go,modal=false,onClose}: {path:stri
         {!reset&&<Label name={register?'Username':'Username or email'}><input className={field} name="username" autoComplete="username" required minLength={register?3:1} maxLength={80}/></Label>}
         {(register||reset)&&<Label name="Email address"><input className={field} type="email" name="email" autoComplete="email" required/></Label>}
         {!reset&&<><Label name="Password"><div className="flex"><input className={`${field} min-w-0`} type={show?'text':'password'} name="password" autoComplete={register?'new-password':'current-password'} required aria-describedby={register?'password-rules':undefined}/><button type="button" className="grid min-w-12 place-items-center border border-l-0 border-line text-gold" aria-pressed={show} aria-label={t(show?'Hide password':'Show password')} onClick={()=>setShow(!show)}><Icon name="eye"/></button></div></Label>{register&&<p className="-mt-2 text-muted" id="password-rules">{t('Use at least 8 characters, including a letter and a number.')}</p>}</>}
-        {register&&<><Label name="Confirm password"><input className={field} type={show?'text':'password'} name="confirm" autoComplete="new-password" required/></Label><Label name="Verification: What is 3 + 4?"><input className={field} name="verification" inputMode="numeric" required/></Label><div className="flex flex-wrap items-center gap-2"><label className="flex min-h-11 items-center gap-2"><input className="size-5 accent-[#d2af72]" type="checkbox" required/>{t('I accept the demo terms')}</label><a className={goldLink} href="/terms">{t('Terms of Service')}</a></div></>}
+        {register&&<><Label name="Confirm password"><input className={field} type={show?'text':'password'} name="confirm" autoComplete="new-password" required/></Label><div className="flex flex-wrap items-center gap-2"><label className="flex min-h-11 items-center gap-2"><input className="size-5 accent-[#d2af72]" type="checkbox" required/>{t('I agree to the')}</label><a className={goldLink} href="/terms">{t('Terms of Service')}</a><span>{t('and have read the')}</span><a className={goldLink} href="/privacy">{t('Privacy Policy')}</a></div></>}
         {!register&&!reset&&<div className="flex flex-wrap justify-between gap-2"><label className="flex min-h-11 items-center gap-2"><input type="checkbox" name="remember" className="size-5 accent-[#d2af72]"/>{t('Remember me')} ({t('Demo')})</label><a className={goldLink} href="/forgot-password">{t('Forgot password?')}</a></div>}
         <button disabled={busy} className={primary}>{t(busy?'Validating…':reset?'Send request':title)}<Icon name="arrow" size={16}/></button>
       </form>}
@@ -54,7 +67,7 @@ export function AccountForm({path,setSession,go,modal=false,onClose}: {path:stri
       {success&&!reset&&<button onClick={()=>{onClose?.();go('/account')}} className={`${primary} mt-4`}>{t('Continue')} <Icon name="arrow" size={16}/></button>}
       <a href={register||reset?'/login':'/register'} className={`${goldLink} mt-3`}>{t(register||reset?'Login':'Register')} <Icon name="chevron" size={14}/></a>
     </div>
-  if(modal&&register)return <dialog ref={dialog} aria-label={t('Register')} onCancel={event=>{event.preventDefault();onClose?.()}} onClick={event=>{if(event.target===event.currentTarget)onClose?.()}} className="m-auto max-h-[90vh] w-[min(92vw,560px)] overflow-y-auto border border-[#766344] bg-[#111113] p-0 text-ivory shadow-2xl backdrop:bg-black/80">
+  if(modal)return <dialog ref={dialog} aria-label={t(title)} onCancel={event=>{event.preventDefault();onClose?.()}} onClick={event=>{if(event.target===event.currentTarget)onClose?.()}} className="m-auto max-h-[90vh] w-[min(92vw,560px)] overflow-y-auto border border-[#766344] bg-[#111113] p-0 text-ivory shadow-2xl backdrop:bg-black/80">
     <div className="flex justify-end border-b border-line px-3 py-2"><button type="button" onClick={onClose} aria-label={t('Close')} className="grid size-11 place-items-center text-gold hover:bg-[#292116]"><Icon name="close"/></button></div>
     <div className="p-5 sm:p-7">{formContent}</div>
   </dialog>

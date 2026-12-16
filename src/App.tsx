@@ -241,41 +241,41 @@ export default function App() {
     return true
   }
   const [session,setSession]=useState('')
-  const [registerOpen,setRegisterOpen]=useState(false)
+  const [accountModalPath,setAccountModalPath]=useState<string|null>(null)
   const [downloadOpen,setDownloadOpen]=useState(false)
   const [downloadNotice,setDownloadNotice]=useState('')
   const [downloadDetails,setDownloadDetails]=useState(false)
   const path=location.split('?')[0].replace(/\/+$/,'') || '/'
   useEffect(()=>{const listener=()=>setLocation(window.location.pathname+window.location.search);window.addEventListener('popstate',listener);return()=>window.removeEventListener('popstate',listener)},[])
   useEffect(()=>{
-    if(path!=='/register')return
-    setRegisterOpen(true)
+    if(!['/register','/login','/forgot-password'].includes(path))return
+    setAccountModalPath(path)
     window.history.replaceState(null,'','/')
     setLocation('/')
   },[path])
   useEffect(()=>{document.documentElement.lang=locale;try{localStorage.setItem('crows.locale',locale)}catch{/* optional preferences */}},[locale])
   useEffect(()=>{document.title='CROWS GLOBAL'},[])
   function go(to:string) {
-    if(to==='/register'){setRegisterOpen(true);return}
-    setRegisterOpen(false)
+    if(['/register','/login','/forgot-password'].includes(to)){setAccountModalPath(to);return}
+    setAccountModalPath(null)
     if(to===location)return
     window.history.pushState(null,'',to);setLocation(to);window.scrollTo(0,0);requestAnimationFrame(()=>document.querySelector<HTMLElement>('main')?.focus({preventScroll:true}))
   }
-  function openRegister(){setRegisterOpen(true)}
+  function openRegister(){setAccountModalPath('/register')}
   function openDownload(showDetails:boolean) {setDownloadNotice('');setDownloadDetails(showDetails);setDownloadOpen(true)}
   function navigate(e:MouseEvent<HTMLDivElement>) {
     if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
     const link=(e.target as HTMLElement).closest('a')
     const href=link?.getAttribute('href')
     if(!href?.startsWith('/')||href.startsWith('//')||link?.target||link?.hasAttribute('download'))return
-    if(href==='/register'){e.preventDefault();openRegister();return}
+    if(['/register','/login','/forgot-password'].includes(href)){e.preventDefault();setAccountModalPath(href);return}
     e.preventDefault();go(href)
   }
   return <SiteContentContext.Provider value={siteContent}><Locale.Provider value={locale}><IconPreferences.Provider value={{icons,save:saveIcon}}><div onClick={navigate}>
     <SkipLink/>
     <Header path={location} locale={locale} setLocale={setLocale} onDownload={openDownload}/>
     <DownloadModal open={downloadOpen} onClose={()=>setDownloadOpen(false)} notice={downloadNotice} setNotice={setDownloadNotice} downloadLinks={siteContent.downloadLinks} showDetails={downloadDetails}/>
-    {registerOpen&&<AccountForm path="/register" setSession={setSession} go={go} modal onClose={()=>setRegisterOpen(false)}/>}
+    {accountModalPath&&<AccountForm key={accountModalPath} path={accountModalPath} setSession={setSession} go={go} modal onClose={()=>setAccountModalPath(null)}/>}
     <main id="main" tabIndex={-1} className="min-h-[62vh] outline-none" key={location}>{path==='/'?<Home onDownload={openDownload} onRegister={openRegister} content={siteContent}/>:path==='/classes'?<Classes initial={Math.min(4,Math.max(0,Number(new URLSearchParams(location.split('?')[1]).get('family'))||0))}/>:path==='/register'?null:<Pages path={path} session={session} setSession={setSession} go={go} content={siteContent} onDownload={openDownload}/>}</main>
     <Footer content={siteContent} onDownload={openDownload} onRegister={openRegister}/>
   </div></IconPreferences.Provider></Locale.Provider></SiteContentContext.Provider>

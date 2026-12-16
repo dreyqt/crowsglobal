@@ -1,46 +1,7 @@
-import { useContext, useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { familyIconImage, featuredWeaponByFamily, type ClassFamily } from './data'
 import { useSiteContent } from './site-content'
-import { Art, Eyebrow, Icon, IconPreferences, PageTop, familyIcon, field, pane, primary, secondary, SectionHead, shell, useText } from './ui'
-
-const motifs = ['target','wave','shield','bolt','flame','spark']
-const choices = ['shield','sword','spear','blades','bow','fist','dagger','staff','wand','orb','cannon',...motifs.filter(name=>name!=='shield')]
-type IconTarget = { id:string; icon:string; image?:string; label:string }
-function IconEditor({targets,close}: {targets:IconTarget[];close:()=>void}) {
-  const t=useText()
-  const {icons,save}=useContext(IconPreferences)
-  const dialog=useRef<HTMLDialogElement>(null)
-  const [active,setActive]=useState(0)
-  const [draft,setDraft]=useState(icons[targets[0].id] ?? '')
-  const [message,setMessage]=useState('')
-  const [loading,setLoading]=useState(false)
-  const target=targets[active]
-  useEffect(()=>{
-    const node=dialog.current
-    const previous=document.activeElement
-    node?.showModal()
-    return ()=>{node?.close();if(previous instanceof HTMLElement)previous.focus()}
-  },[])
-  async function upload(file?:File) {
-    if(!file)return
-    if(!['image/png','image/webp','image/svg+xml'].includes(file.type)||file.size>200*1024){setMessage('Choose a PNG, WebP, or SVG under 200 KB.');return}
-    const reader=new FileReader()
-    setLoading(true)
-    reader.onload=()=>{setDraft(String(reader.result));setMessage('');setLoading(false)}
-    reader.onerror=()=>{setMessage('Could not read the image.');setLoading(false)}
-    reader.readAsDataURL(file)
-  }
-  return <dialog ref={dialog} aria-labelledby="icon-editor-title" onCancel={e=>{e.preventDefault();close()}} className="m-auto max-h-[90dvh] w-[min(94vw,580px)] overflow-auto border border-[#80663c] bg-panel p-5 text-ivory backdrop:bg-black/80 sm:p-7">
-    <div className="flex items-center justify-between gap-2"><h2 id="icon-editor-title" className="font-display text-2xl font-bold">{t('Customize icons')}</h2><button type="button" aria-label={t('Close')} onClick={close} className="grid size-11 shrink-0 place-items-center text-gold"><Icon name="close"/></button></div>
-    <p className="mt-1 leading-6 text-muted">{t('Icon changes are saved in this browser.')}</p>
-    <label className="mt-5 grid gap-2 font-medium">{t('Icon to change')}<select disabled={loading} value={active} className={field} onChange={e=>{const i=Number(e.target.value);setActive(i);setDraft(icons[targets[i].id]??'');setMessage('')}}>{targets.map((item,i)=><option key={item.id} value={i}>{item.label}</option>)}</select></label>
-    <div className="mt-4 flex items-center gap-3"><span className="grid size-14 place-items-center border border-gold bg-ink text-gold"><Icon name={draft||target.icon} custom={draft?undefined:target.id} asset={draft?undefined:target.image} size={30}/></span><span>{t('Icon preview')}</span></div>
-    <div className="mt-4 grid grid-cols-5 gap-2 sm:grid-cols-8">{choices.map((name,i)=><button disabled={loading} type="button" key={name} aria-label={`${t('Icon')} ${i+1}`} aria-pressed={(draft||target.icon)===name} onClick={()=>{setDraft(name);setMessage('')}} className={`grid min-h-11 place-items-center border ${(draft||target.icon)===name?'border-gold bg-[#372b1b] text-gold':'border-line bg-ink text-muted hover:text-gold'}`}><Icon name={name} size={22}/></button>)}</div>
-    <label className="relative mt-5 flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 border border-line px-3 py-2.5 font-medium focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-gold"><Icon name="image" size={17} className="text-gold"/>{t('Upload an icon')}<span className="text-muted">PNG / WebP / SVG · 200 KB</span><input key={active} type="file" accept=".svg,.png,.webp" disabled={loading} onChange={e=>void upload(e.target.files?.[0])} className="absolute inset-0 size-full cursor-pointer opacity-0"/></label>
-    {message&&<p role="alert" className="mt-3 text-[#ffa995]">{t(message)}</p>}
-    <div className="mt-5 flex flex-wrap gap-2"><button disabled={loading} type="button" onClick={()=>{if(save(target.id,draft))close();else setMessage('Icon could not be saved in this browser.')}} className={primary}>{t('Save icon')}</button><button disabled={loading} type="button" onClick={()=>{setDraft('');setMessage('')}} className={secondary}>{t('Use default')}</button></div>
-  </dialog>
-}
+import { Art, Eyebrow, Icon, PageTop, familyIcon, pane, SectionHead, shell, useText } from './ui'
 export default function Classes({initial=0}: {initial?:number}) {
   const t=useText()
   const {classes:families}=useSiteContent()
@@ -48,20 +9,15 @@ export default function Classes({initial=0}: {initial?:number}) {
   const [family,setFamily]=useState(initial)
   const [weapon,setWeapon]=useState(()=>weaponIndexFor(families[initial] ?? families[0]))
   const [stage,setStage]=useState(0)
-  const [editing,setEditing]=useState(false)
   const current=families[family] ?? families[0]
   const path=current.weapons[weapon] ?? current.weapons[0]
   const weaponIcon=(name:string)=>`weapon:${current.art}:${name}`
-  const targets=[
-    {id:familyIcon(current.art),icon:current.icon,image:familyIconImage(current),label:`${t('Class')} · ${current.name}`},
-    {id:weaponIcon(path.name),icon:path.icon,image:path.image,label:`${t('Weapon')} · ${path.name}`},
-  ]
   function changeFamily(index:number) {setFamily(index);setWeapon(weaponIndexFor(families[index] ?? families[0]));setStage(0)}
   function changeWeapon(index:number) {setWeapon(index);setStage(0)}
   return <>
     <PageTop kicker="The class compendium" title="Classes" description="Choose a class family, discover its weapons, and follow your path to Awakening." art="battle"/>
     <div className={`${shell} py-9 sm:py-12`}>
-      <SectionHead label="01 / Class Family" title="Choose your class"><button type="button" onClick={()=>setEditing(true)} className={secondary}><Icon name="image" size={17}/>{t('Customize icons')}</button></SectionHead>
+      <SectionHead label="01 / Class Family" title="Choose your class"/>
       <div aria-label={t('Class Family')} className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">{families.map((f,i)=><button onClick={()=>changeFamily(i)} key={f.name} aria-pressed={i===family} className={`relative grid min-h-25 place-content-center justify-items-center gap-2 border px-2 py-3 text-center transition ${i===family?'border-gold bg-[#292116] text-gold':'border-line bg-panel text-muted hover:border-gold hover:text-ivory'}`}><Icon name={f.icon} custom={familyIcon(f.art)} asset={familyIconImage(f)} size={30}/><span lang="en" translate="no" className="font-display text-sm font-bold tracking-wider">{f.name}</span>{i===family&&<span aria-hidden="true" className="absolute -bottom-[3px] left-1/2 size-[5px] -translate-x-1/2 rotate-45 bg-gold"/>}</button>)}</div>
       <div key={current.name} className="mt-10 animate-enter">
         <Eyebrow>02 / {t('Weapon specialization')}</Eyebrow>
@@ -82,6 +38,6 @@ export default function Classes({initial=0}: {initial?:number}) {
           </div>
         </div>
       </div>
-    </div>{editing&&<IconEditor targets={targets} close={()=>setEditing(false)}/>}
+    </div>
   </>
 }
