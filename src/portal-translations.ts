@@ -19,7 +19,7 @@ Stay connected|Fique por dentro|소식 받기|保持联系|ติดตามข
 Official channels|Canais oficiais|공식 채널|官方渠道|ช่องทางทางการ|Kênh chính thức
 Terms of Service|Termos de Serviço|이용약관|服务条款|ข้อกำหนดการให้บริการ|Điều khoản dịch vụ
 Privacy Policy|Política de Privacidade|개인정보 처리방침|隐私政策|นโยบายความเป็นส่วนตัว|Chính sách bảo mật
-The official portal for CROWS GLOBAL, a dark fantasy MMORPG. Choose your path and forge your legacy.|Portal oficial de CROWS GLOBAL, um MMORPG de fantasia sombria. Escolha seu caminho e forje seu legado.|다크 판타지 MMORPG CROWS GLOBAL 공식 포털입니다. 자신만의 길을 선택하고 전설을 만드세요.|黑暗奇幻 MMORPG CROWS GLOBAL 官方门户。选择你的道路，铸就你的传奇。|พอร์ทัลทางการของ CROWS GLOBAL เกม MMORPG ดาร์กแฟนตาซี เลือกเส้นทางและสร้างตำนานของคุณ|Cổng thông tin chính thức của CROWS GLOBAL, MMORPG kỳ ảo đen tối. Chọn con đường và tạo nên di sản của bạn.
+Prepare for an unforgiving world of conquest. Strengthen your character, unite your allies, and dominate the battlefield in CROWS GLOBAL.|Prepare-se para um mundo implacável de conquistas. Fortaleça seu personagem, una seus aliados e domine o campo de batalha em CROWS GLOBAL.|정복을 위한 가혹한 세계를 맞이하세요. 캐릭터를 강하게 키우고, 동료와 힘을 합쳐 CROWS GLOBAL의 전장을 지배하세요.|准备好迎接一个残酷的征服世界。强化角色，团结盟友，在 CROWS GLOBAL 中主宰战场。|เตรียมพร้อมสำหรับโลกแห่งการพิชิตอันโหดร้าย เสริมความแข็งแกร่งให้ตัวละคร รวมพลังกับพันธมิตร และครองสมรภูมิใน CROWS GLOBAL|Hãy chuẩn bị cho một thế giới chinh phạt khắc nghiệt. Cường hóa nhân vật, đoàn kết đồng minh và thống trị chiến trường trong CROWS GLOBAL.
 Discover the realm|Descubra o reino|왕국 탐험|探索王国|ค้นพบอาณาจักร|Khám phá vương quốc
 The class compendium|Compêndio de classes|클래스 도감|职业图鉴|สารานุกรมคลาส|Cẩm nang lớp
 Choose your|Escolha sua|당신의|选择你的|เลือก|Chọn

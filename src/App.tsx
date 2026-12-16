@@ -213,7 +213,7 @@ function Footer({content,onDownload,onRegister}: {content:SiteContent;onDownload
     <div className={`${shell} grid gap-7 py-11 sm:grid-cols-2 md:grid-cols-[minmax(0,3fr)_repeat(3,minmax(0,1fr))] md:gap-5`}>
       <div>
         <Logo/>
-        <p className="mt-4 max-w-xs leading-7 text-muted">{t('The official portal for CROWS GLOBAL, a dark fantasy MMORPG. Choose your path and forge your legacy.')}</p>
+        <p className="mt-4 max-w-xs leading-7 text-muted">{t('Prepare for an unforgiving world of conquest. Strengthen your character, unite your allies, and dominate the battlefield in CROWS GLOBAL.')}</p>
         {discordEnabled?<a href={content.discordUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-8 w-fit items-center gap-1.5 border border-[#766344] px-2.5 py-1 text-[10px] font-semibold text-gold transition hover:border-gold hover:bg-[#2c251b]">{t('Join our Discord Community')}<Icon name="arrow" size={12}/></a>:<button type="button" disabled className="mt-4 inline-flex min-h-8 w-fit cursor-not-allowed items-center gap-1.5 border border-line px-2.5 py-1 text-[10px] font-semibold text-muted opacity-70">{t('Discord link coming soon')}</button>}
       </div>
       {groups.map(group=><nav key={group.title} aria-label={t(group.title)}><h2 className="font-display font-bold text-gold uppercase">{t(group.title)}</h2><ul className="mt-2">{group.links.map(link=><li key={link.label}>{link.label==='Download'?<button type="button" onClick={()=>onDownload(false)} className={`${goldLink} text-muted`}>{t(link.label)}</button>:link.label==='Create an Account'?<button type="button" onClick={onRegister} className={`${goldLink} text-muted`}>{t(link.label)}</button>:<a href={link.to} className={`${goldLink} text-muted`}>{t(link.label)}</a>}</li>)}</ul></nav>)}
@@ -253,7 +253,7 @@ export default function App() {
     setLocation('/')
   },[path])
   useEffect(()=>{document.documentElement.lang=locale;try{localStorage.setItem('crows.locale',locale)}catch{/* optional preferences */}},[locale])
-  useEffect(()=>{document.title='CROWS GLOBAL'},[])
+  useEffect(()=>{document.title='Crows Global'},[])
   function go(to:string) {
     if(['/register','/login','/forgot-password'].includes(to)){setAccountModalPath(to);return}
     setAccountModalPath(null)
