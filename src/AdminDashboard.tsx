@@ -171,11 +171,11 @@ export default function AdminDashboard({content,saveContent,loadWarning,saveErro
   }
   function saveSettings(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (settings.discordUrl && !isPublicUrl(settings.discordUrl)) {
+    if (settings.discordEnabled && !isPublicUrl(settings.discordUrl)) {
       setError('Enter a valid http or https Discord invite URL.')
       return
     }
-    persist({ ...content, rates: settings.rates, discordUrl: settings.discordUrl }, 'Site settings updated.')
+    persist({ ...content, rates: settings.rates, discordUrl: settings.discordUrl, discordEnabled: settings.discordEnabled }, 'Site settings updated.')
   }
   function updateFamily(patch:Partial<ClassFamily>) {
     setClassFamilies(previous=>previous.map((family,index)=>index===selectedFamily?{...family,...patch}:family))
@@ -321,6 +321,10 @@ export default function AdminDashboard({content,saveContent,loadWarning,saveErro
           <Field label="Gold rate"><input className={field} maxLength={40} value={settings.rates.gold} onChange={event=>setSettings({...settings,rates:{...settings.rates,gold:event.target.value}})}/></Field>
           <Field label="Weapon mastery"><input className={field} maxLength={40} value={settings.rates.weaponMastery} onChange={event=>setSettings({...settings,rates:{...settings.rates,weaponMastery:event.target.value}})}/></Field>
         </div>
+        <label className="flex items-center gap-3 border border-line bg-panel px-4 py-3">
+          <input type="checkbox" checked={settings.discordEnabled} onChange={event=>setSettings({...settings,discordEnabled:event.target.checked})}/>
+          <span><span className="block font-semibold">Discord link enabled</span><span className="mt-1 block text-xs text-muted">Turn this on when the invite is ready to share.</span></span>
+        </label>
         <Field label="Discord invite URL"><input className={field} type="url" placeholder="https://discord.gg/..." value={settings.discordUrl} onChange={event=>setSettings({...settings,discordUrl:event.target.value})}/></Field>
         <button className={`${primary} justify-self-start`}>Save site settings</button>
       </form>}

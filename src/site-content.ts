@@ -20,6 +20,7 @@ export type SiteContent = {
   products: ShopProduct[]
   rates: { experience: string; drop: string; gold: string; weaponMastery: string }
   discordUrl: string
+  discordEnabled: boolean
   classes: ClassFamily[]
   siteImages: Record<string, string>
 }
@@ -33,6 +34,7 @@ export const emptySiteContent: SiteContent = {
   products: [],
   rates: { experience: 'TBA', drop: 'TBA', gold: 'TBA', weaponMastery: 'TBA' },
   discordUrl: defaultDiscordUrl,
+  discordEnabled: false,
   classes: families,
   siteImages: {},
 }
@@ -110,6 +112,7 @@ export function readSiteContent(): { content: SiteContent; warning: string } {
       !Array.isArray(value.products) || !value.products.every(isProduct) ||
       !isRates(value.rates) ||
       typeof value.discordUrl !== 'string' ||
+      value.discordEnabled !== undefined && typeof value.discordEnabled !== 'boolean' ||
       value.classes !== undefined && (!Array.isArray(value.classes) || !value.classes.every(isClassFamily)) ||
       value.siteImages !== undefined && !isSiteImages(value.siteImages)
     ) return { content: emptySiteContent, warning: 'Saved content could not be read. It may have been created by an incompatible version.' }
@@ -118,6 +121,7 @@ export function readSiteContent(): { content: SiteContent; warning: string } {
         ...emptySiteContent,
         ...value,
         discordUrl: isPublicUrl(value.discordUrl) ? value.discordUrl : defaultDiscordUrl,
+        discordEnabled: typeof value.discordEnabled === 'boolean' ? value.discordEnabled : false,
         classes: Array.isArray(value.classes) ? mergeCurrentClassAssets(value.classes) : families,
         siteImages: isSiteImages(value.siteImages) ? value.siteImages : {},
       } as SiteContent,

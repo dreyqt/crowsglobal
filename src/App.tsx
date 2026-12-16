@@ -4,7 +4,7 @@ import { RankingPreview } from './Rankings'
 import Classes from './Classes'
 import { familyIconImage, featuredWeaponByFamily, locales } from './data'
 import Pages from './Pages'
-import { defaultDiscordUrl, isPublicUrl, readSiteContent, SiteContentContext, type SiteContent } from './site-content'
+import { isPublicUrl, readSiteContent, SiteContentContext, type SiteContent } from './site-content'
 import { Art, Eyebrow, Icon, IconPreferences, Locale, Logo, SectionHead, familyIcon, goldLink, primary, secondary, shell, useText } from './ui'
 
 type NavLink = { name:string; to:string; icon:string }
@@ -196,7 +196,7 @@ function Home({onDownload,onRegister,content}: {onDownload:(showDetails:boolean)
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/95 via-black/75 to-black/50"/>
       <div className={`${shell} flex flex-wrap items-center justify-between gap-6 py-12 sm:py-16`}>
         <div><Eyebrow>{t('Stand together')}</Eyebrow><h2 className="mt-3 font-display text-3xl font-bold uppercase sm:text-4xl">{t('Community')}</h2><p className="mt-3 max-w-xl leading-7 text-muted">{t('Join the CROWS GLOBAL community on Discord.')}</p></div>
-        {isPublicUrl(content.discordUrl)?<a href={content.discordUrl} target="_blank" rel="noreferrer" className={`${primary} uppercase`}>{t('Join our Discord')}<Icon name="arrow" size={17}/></a>:<button type="button" disabled className={`${secondary} cursor-not-allowed opacity-70`}>{t('Discord link coming soon')}</button>}
+        {content.discordEnabled && isPublicUrl(content.discordUrl)?<a href={content.discordUrl} target="_blank" rel="noreferrer" className={`${primary} uppercase`}>{t('Join our Discord')}<Icon name="arrow" size={17}/></a>:<button type="button" disabled className={`${secondary} cursor-not-allowed opacity-70`}>{t('Discord link coming soon')}</button>}
       </div>
     </section>
   </>
@@ -208,14 +208,13 @@ function Footer({content,onDownload,onRegister}: {content:SiteContent;onDownload
     {title:'Account',links:[{label:'Create an Account',to:'/register'},{label:'Log in',to:'/login'},{label:'Forgot Password',to:'/forgot-password'}]},
     {title:'HELP',links:[{label:'Support',to:'/support'},{label:'FAQ',to:'/support'},{label:'Terms of Use',to:'/terms'},{label:'Privacy',to:'/privacy'}]},
   ]
-  const discordHref=isPublicUrl(content.discordUrl)?content.discordUrl:defaultDiscordUrl
-  const externalDiscord=isPublicUrl(discordHref)
+  const discordEnabled=content.discordEnabled && isPublicUrl(content.discordUrl)
   return <footer className="bg-[#101011]">
     <div className={`${shell} grid gap-7 py-11 sm:grid-cols-2 md:grid-cols-[minmax(0,3fr)_repeat(3,minmax(0,1fr))] md:gap-5`}>
       <div>
         <Logo/>
         <p className="mt-4 max-w-xs leading-7 text-muted">{t('The official portal for CROWS GLOBAL, a dark fantasy MMORPG. Choose your path and forge your legacy.')}</p>
-        <a href={discordHref} target={externalDiscord?'_blank':undefined} rel={externalDiscord?'noreferrer':undefined} className="mt-4 inline-flex min-h-8 w-fit items-center gap-1.5 border border-[#766344] px-2.5 py-1 text-[10px] font-semibold text-gold transition hover:border-gold hover:bg-[#2c251b]">{t('Join our Discord Community')}<Icon name="arrow" size={12}/></a>
+        {discordEnabled?<a href={content.discordUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-8 w-fit items-center gap-1.5 border border-[#766344] px-2.5 py-1 text-[10px] font-semibold text-gold transition hover:border-gold hover:bg-[#2c251b]">{t('Join our Discord Community')}<Icon name="arrow" size={12}/></a>:<button type="button" disabled className="mt-4 inline-flex min-h-8 w-fit cursor-not-allowed items-center gap-1.5 border border-line px-2.5 py-1 text-[10px] font-semibold text-muted opacity-70">{t('Discord link coming soon')}</button>}
       </div>
       {groups.map(group=><nav key={group.title} aria-label={t(group.title)}><h2 className="font-display font-bold text-gold uppercase">{t(group.title)}</h2><ul className="mt-2">{group.links.map(link=><li key={link.label}>{link.label==='Download'?<button type="button" onClick={()=>onDownload(false)} className={`${goldLink} text-muted`}>{t(link.label)}</button>:link.label==='Create an Account'?<button type="button" onClick={onRegister} className={`${goldLink} text-muted`}>{t(link.label)}</button>:<a href={link.to} className={`${goldLink} text-muted`}>{t(link.label)}</a>}</li>)}</ul></nav>)}
     </div>

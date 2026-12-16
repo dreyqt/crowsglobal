@@ -2,7 +2,7 @@ import { useContext, useEffect, useState, type ReactNode } from 'react'
 import { AccountForm, Dashboard } from './Accounts'
 import RankingsPage from './Rankings'
 import { features, guides, type Story } from './data'
-import { defaultDiscordUrl, isPublicUrl, useSiteContent, type SiteContent } from './site-content'
+import { isPublicUrl, useSiteContent, type SiteContent } from './site-content'
 import { Art, Eyebrow, Filters, Icon, Lightbox, Locale, PageTop, SectionHead, StoryCard, goldLink, pane, primary, secondary, shell, useText } from './ui'
 
 const archives: Record<string,{title:string;description:string;art:string;categories?:string[]}> = {
@@ -141,9 +141,7 @@ const faqs:SupportFaq[]=[
 ]
 function Support() {
   const t=useText()
-  const {discordUrl}=useSiteContent()
-  const discordHref=isPublicUrl(discordUrl)?discordUrl:defaultDiscordUrl
-  const externalDiscord=isPublicUrl(discordHref)
+  const {discordUrl,discordEnabled}=useSiteContent()
   return <><PageTop kicker="We're here to help" title="Support" description="Find answers about accounts, setup, and game support."/><section className="relative isolate overflow-hidden border-b border-line bg-ink">
     <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_12%_12%,#3b2b174d,transparent_38%),linear-gradient(135deg,#111113,#0b0b0c_62%)]"/>
     <div className={`${shell} py-10 sm:py-14`}>
@@ -176,10 +174,13 @@ function Support() {
                 <span className="grid size-11 shrink-0 place-items-center border border-line text-gold"><Icon name="mail" size={22}/></span>
                 <span className="min-w-0"><span className="block text-xs tracking-[.16em] text-muted uppercase">{t('Email')}</span><span className="mt-1 block break-all font-semibold group-hover:text-gold">contact@crowsglobal.com</span></span>
               </a>
-              <a href={discordHref} target={externalDiscord?'_blank':undefined} rel={externalDiscord?'noreferrer':undefined} className="group flex min-h-[76px] items-center gap-4 border border-line bg-ink px-4 py-3 transition hover:border-gold">
+              {discordEnabled && isPublicUrl(discordUrl)?<a href={discordUrl} target="_blank" rel="noreferrer" className="group flex min-h-[76px] items-center gap-4 border border-line bg-ink px-4 py-3 transition hover:border-gold">
                 <span className="grid size-11 shrink-0 place-items-center border border-line text-gold"><Icon name="discord" size={22}/></span>
                 <span><span className="block text-xs tracking-[.16em] text-muted uppercase">{t('Discord')}</span><span className="mt-1 block font-semibold group-hover:text-gold">{t('Talk to the team')}</span></span>
-              </a>
+              </a>:<button type="button" disabled className="group flex min-h-[76px] cursor-not-allowed items-center gap-4 border border-line bg-ink px-4 py-3 opacity-70">
+                <span className="grid size-11 shrink-0 place-items-center border border-line text-gold"><Icon name="discord" size={22}/></span>
+                <span><span className="block text-xs tracking-[.16em] text-muted uppercase">{t('Discord')}</span><span className="mt-1 block font-semibold">{t('Discord link coming soon')}</span></span>
+              </button>}
             </div>
             <p className="mt-6 border-t border-line pt-4 font-mono text-xs tracking-wide text-muted">{t('CROWS GLOBAL SUPPORT · Here to help')}</p>
           </div>
