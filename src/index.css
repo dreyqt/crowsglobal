@@ -48,3 +48,89 @@
   }
 
 }
+
+/* Layered homepage hero (src/HeroScene.tsx) */
+@layer components {
+  .hero-layer {
+    position: absolute;
+    inset: -6%;
+    container-type: size;
+    will-change: transform;
+  }
+  /* Covers its layer like object-fit: cover, so details can be placed in % of the 1536x1024 artwork. */
+  .hero-frame {
+    --hero-x: 0.7;
+    --hero-y: 0.1;
+    --hero-w: max(100cqw, 150cqh);
+    position: absolute;
+    left: calc((100cqw - var(--hero-w)) * var(--hero-x));
+    top: calc((100cqh - var(--hero-w) / 1.5) * var(--hero-y));
+    width: var(--hero-w);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+  @media (width >= 48rem) {
+    .hero-frame { --hero-x: 0.5; --hero-y: 0.03; }
+  }
+  .hero-breathe { transform-origin: 75% 100%; animation: hero-breathe 5s ease-in-out infinite; }
+  .hero-eye {
+    position: absolute;
+    width: 2.6%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, #ffb45acc, #ff6a1c55 40%, transparent);
+    animation: hero-eye 4s ease-in-out infinite;
+  }
+  .hero-sword {
+    position: absolute;
+    left: 56.4%;
+    top: 74%;
+    width: 27.7%;
+    height: 26%;
+    overflow: hidden;
+    clip-path: polygon(0 29%, 31% 16%, 43% 10%, 50% 0, 57% 10%, 69% 16%, 100% 32%, 98% 49%, 67% 39%, 65% 100%, 31% 100%, 33% 39%, 1% 47%);
+  }
+  .hero-sword::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, #ffe9c4a6 50%, transparent 60%);
+    transform: translateX(-100%);
+    animation: hero-glint 6s ease-in-out infinite;
+  }
+  .hero-fog {
+    position: absolute;
+    bottom: -18%;
+    left: 0;
+    width: 90%;
+    height: 48%;
+    background: radial-gradient(closest-side, #8a7c7247, transparent);
+    animation: hero-fog 17s ease-in-out infinite alternate;
+  }
+  .hero-fog-far { left: 35%; animation-duration: 24s; animation-direction: alternate-reverse; }
+
+  /* Class cards (src/TiltCard.tsx) */
+  .tilt-card > * {
+    height: 100%;
+    transform: perspective(800px) rotateY(calc(var(--tilt-x, 0) * 18deg)) rotateX(calc(var(--tilt-y, 0) * -14deg));
+    transition: transform 180ms ease-out, border-color 150ms;
+  }
+  .tilt-card:hover { position: relative; z-index: 1; }
+  .tilt-card:hover > * { box-shadow: 0 24px 40px -12px #000, 0 0 28px -6px #d2af7266; }
+  .tilt-back { translate: calc(var(--tilt-x, 0) * -16px) calc(var(--tilt-y, 0) * -16px); }
+  .tilt-front { transform: translate(calc(var(--tilt-x, 0) * 14px), calc(var(--tilt-y, 0) * 10px)); transition: transform 180ms ease-out; }
+  .tilt-shine {
+    background: radial-gradient(circle at calc(50% + var(--tilt-x, 0) * 100%) calc(50% + var(--tilt-y, 0) * 100%), #ffe9c440, transparent 55%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tilt-card > *, .tilt-front { transform: none; }
+    .tilt-back { translate: none; }
+    .hero-sword { display: none; }
+  }
+}
+
+@keyframes hero-breathe { 50% { transform: scale(1.003, 1.009); } }
+@keyframes hero-eye { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.85; } }
+@keyframes hero-glint { 0%, 60% { transform: translateX(-100%); } 90%, 100% { transform: translateX(100%); } }
+@keyframes hero-fog { from { transform: translateX(-22%); } to { transform: translateX(22%); } }

@@ -1,2 +1,5 @@
 # AgentPlat packages this default favicon directly from source without LFS hydration.
 favicon.png -filter -diff -merge -text
+# Small homepage hero layers, stored directly in Git rather than LFS.
+art/hero-background.webp -filter -diff -merge -text
+art/hero-character.webp -filter -diff -merge -text
