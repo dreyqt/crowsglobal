@@ -57,18 +57,18 @@
     container-type: size;
     will-change: transform;
   }
-  /* Covers its layer like object-fit: cover, so details can be placed in % of the 1536x1024 artwork. */
+  /* Covers its layer like object-fit: cover, so details can be placed in % of the 16:9 artwork. */
   .hero-frame {
     --hero-x: 0.7;
     --hero-y: 0.1;
-    --hero-w: max(100cqw, 150cqh);
+    --hero-w: max(100cqw, 177.8cqh);
     position: absolute;
     left: calc((100cqw - var(--hero-w)) * var(--hero-x));
-    top: calc((100cqh - var(--hero-w) / 1.5) * var(--hero-y));
+    top: calc((100cqh - var(--hero-w) / 1.778) * var(--hero-y));
     width: var(--hero-w);
     max-width: none;
     height: auto;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 16 / 9;
   }
   @media (width >= 48rem) {
     .hero-frame { --hero-x: 0.5; --hero-y: 0.03; }

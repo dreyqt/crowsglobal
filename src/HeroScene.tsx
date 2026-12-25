@@ -4,7 +4,7 @@ import { Art } from './ui'
 
 // How far each layer moves with the pointer (px) and how much it grows while scrolling away.
 const depth = {
-  background: { move: 6, zoom: 0.05 },
+  background: { move: 24, zoom: 0.2 },
   sky: { move: 12, zoom: 0.12 },
   character: { move: 20, zoom: 0.3 },
   front: { move: 36, zoom: 0.6 },
@@ -80,7 +80,7 @@ function LayeredScene() {
 
     const small = window.innerWidth < 700
     const strength = small ? 0.55 : 1
-    const crows = makeCrows(small ? 4 : 7)
+    const crows = makeCrows(0)
     const backEmbers = makeEmbers(small ? 25 : 55, 1.4)
     const frontEmbers = makeEmbers(small ? 8 : 18, 3)
     let width = 0
@@ -156,17 +156,10 @@ function LayeredScene() {
   const layer = (name: LayerName) => (node: HTMLDivElement | null) => { layers.current[name] = node }
   return <div ref={root} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-30 overflow-hidden bg-ink">
     <div ref={layer('background')} className="hero-layer">
-      <img src="/art/hero-background.webp" alt="" className="hero-frame"/>
+      <img src="/art/hero-new.jpg" alt="" className="hero-frame object-cover"/>
     </div>
     <div ref={layer('sky')} className="hero-layer"><canvas ref={backCanvas} className="size-full"/></div>
-    <div ref={layer('character')} className="hero-layer">
-      <div className="hero-frame hero-breathe">
-        <img src="/art/hero-character.webp" alt="" className="size-full max-w-none"/>
-        <span className="hero-eye left-[73.4%] top-[22.3%]"/>
-        <span className="hero-eye left-[80%] top-[20.5%]"/>
-        <span className="hero-sword"/>
-      </div>
-    </div>
+    <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,#0b0b0c_46%,transparent_66%)] md:block"/>
     <div ref={layer('front')} className="hero-layer">
       <span className="hero-fog"/><span className="hero-fog hero-fog-far"/>
       <canvas ref={frontCanvas} className="absolute inset-0 size-full"/>
