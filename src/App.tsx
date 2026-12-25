@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { AccountForm } from './Accounts'
 import { RankingPreview } from './Rankings'
 import Classes from './Classes'
+import HeroScene from './HeroScene'
+import TiltCard from './TiltCard'
 import { familyIconImage, featuredWeaponByFamily, locales } from './data'
 import Pages from './Pages'
 import { isPublicUrl, readSiteContent, SiteContentContext, type SiteContent } from './site-content'
@@ -69,7 +71,7 @@ function Header({path,locale,setLocale,onDownload}: {path:string;locale:string;s
       </div>
     })
   }
-  return <header ref={header} className={`${isHome?'fixed inset-x-0 top-0':'sticky top-0'} z-50 border-b transition-colors duration-200 ${scrolled?'border-[#89714b38] bg-[#0c0c0deF]':'border-transparent bg-transparent'}`}>
+  return <header ref={header} className={`${isHome?'fixed inset-x-0 top-0':'sticky top-0'} z-50 border-b transition-colors duration-200 ${scrolled?'border-[#89714b38] bg-[#0c0c0deF]':`border-transparent ${isHome?'bg-gradient-to-b from-black/85 to-transparent bg-origin-border':'bg-transparent'}`}`}>
     <div className={`${shell} flex min-h-[74px] items-center justify-between gap-4 max-[360px]:gap-2 max-[360px]:px-3`}>
       <Logo/>
       <nav aria-label={t('Navigation')} className="hidden items-stretch justify-center gap-[clamp(1rem,2vw,2.25rem)] self-stretch min-[1100px]:flex">{renderNav(false)}</nav>
@@ -131,7 +133,7 @@ function DownloadModal({open,onClose,notice,setNotice,downloadLinks,showDetails}
   </dialog>
 }
 
-const homeSlide = {art:'hero', kicker:'The call of the crows', first:'Stand tall.', last:'Conquer all.', body:'Gather your allies, unleash your power, and shape the fate of a world forged through war. Your destiny begins in CROWS GLOBAL.', cta:'Register now'}
+const homeSlide = {kicker:'The call of the crows', first:'Stand tall.', last:'Conquer all.', body:'Gather your allies, unleash your power, and shape the fate of a world forged through war. Your destiny begins in CROWS GLOBAL.', cta:'Register now'}
 function Home({onDownload,onRegister,content}: {onDownload:(showDetails:boolean)=>void;onRegister:()=>void;content:SiteContent}) {
   const t=useText()
   const item=homeSlide
@@ -147,7 +149,8 @@ function Home({onDownload,onRegister,content}: {onDownload:(showDetails:boolean)
   ]
   return <>
     <section aria-label={t('Featured')} className="relative isolate overflow-hidden border-b border-[#695337]">
-      <Art name={item.art} className="absolute inset-0 -z-30 size-full object-cover object-[62%_25%] md:object-[center_17%]"/>
+      <HeroScene/>
+      <div className="absolute inset-0 -z-20 bg-black/45 md:hidden"/>
       <div className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,#080808ed_0%,#090909cb_26%,#09090964_53%,#0c0b0b12_84%),linear-gradient(0deg,#0b0b0c_0%,#0b0b0c20_24%,transparent_63%,#0b0b0c45_100%)]"/>
       <div className={`${shell} relative flex min-h-[600px] flex-col justify-center pt-10 pb-30 sm:min-h-[644px] sm:pt-1 sm:pb-16`}>
         <div className="animate-enter">
@@ -173,11 +176,12 @@ function Home({onDownload,onRegister,content}: {onDownload:(showDetails:boolean)
         const weapon=f.weapons.find(item=>item.name===featuredWeaponByFamily[f.name])??f.weapons[0]
         const video=weapon?.stageCharacterVideos?.[weapon.stages.length-1]
         const poster=weapon?.stageCharacterImages?.[weapon.stages.length-1]??f.image
-        return <a href={`/classes?family=${i}`} key={f.name} aria-label={f.name} className="group relative isolate flex min-h-[280px] items-end overflow-hidden border border-line p-3 transition hover:border-gold sm:min-h-[340px] sm:p-4">
-          {video?<video autoPlay loop muted playsInline preload="metadata" poster={poster} aria-label={`${f.name} class preview`} className="absolute inset-0 -z-20 size-full object-cover object-[center_35%] transition duration-500 group-hover:scale-105"><source src={video} type="video/webm"/><source src={video.replace(/\.webm$/,'.mp4')} type="video/mp4"/></video>:<Art name={f.art} image={f.image} alt="" className="absolute inset-0 -z-20 size-full object-cover object-[center_35%] transition duration-500 group-hover:scale-105"/>}
+        return <TiltCard key={f.name}><a href={`/classes?family=${i}`} aria-label={f.name} className="group relative isolate flex min-h-[280px] items-end overflow-hidden border border-line p-3 transition hover:border-gold sm:min-h-[340px] sm:p-4">
+          {video?<video autoPlay loop muted playsInline preload="metadata" poster={poster} aria-label={`${f.name} class preview`} className="tilt-back absolute inset-0 -z-20 size-full scale-105 object-cover object-[center_35%] transition duration-500 group-hover:scale-112"><source src={video} type="video/webm"/><source src={video.replace(/\.webm$/,'.mp4')} type="video/mp4"/></video>:<Art name={f.art} image={f.image} alt="" className="tilt-back absolute inset-0 -z-20 size-full scale-105 object-cover object-[center_35%] transition duration-500 group-hover:scale-112"/>}
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/35 to-transparent"/>
-          <span className="w-full"><span className="flex items-center justify-center gap-2 text-center"><Icon name={f.icon} custom={familyIcon(f.art)} asset={familyIconImage(f)} size={25} className="shrink-0 text-gold"/><span className="font-display text-base font-bold tracking-wider sm:text-lg">{f.name}</span></span><span lang="en" translate="no" className="mt-2 block text-center text-xs leading-5 text-[#d4ccc0]">{f.weapons.map(weapon=>weapon.name).join(' · ')}</span><span className="mt-3 flex items-center justify-center gap-1 text-xs font-semibold tracking-wider text-gold uppercase">{t('Explore class')}<Icon name="arrow" size={14}/></span></span>
-        </a>
+          <div className="tilt-shine absolute inset-0 -z-10 opacity-0 transition-opacity group-hover:opacity-100"/>
+          <span className="tilt-front w-full"><span className="flex items-center justify-center gap-2 text-center"><Icon name={f.icon} custom={familyIcon(f.art)} asset={familyIconImage(f)} size={25} className="shrink-0 text-gold"/><span className="font-display text-base font-bold tracking-wider sm:text-lg">{f.name}</span></span><span lang="en" translate="no" className="mt-2 block text-center text-xs leading-5 text-[#d4ccc0]">{f.weapons.map(weapon=>weapon.name).join(' · ')}</span><span className="mt-3 flex items-center justify-center gap-1 text-xs font-semibold tracking-wider text-gold uppercase">{t('Explore class')}<Icon name="arrow" size={14}/></span></span>
+        </a></TiltCard>
       })}</div></div>
     </section>
     <section id="latest" className={`${shell} grid gap-8 py-12 sm:py-16 lg:grid-cols-2`}>
