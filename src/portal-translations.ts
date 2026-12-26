@@ -19,7 +19,7 @@ Stay connected|Fique por dentro|소식 받기|保持联系|ติดตามข
 Official channels|Canais oficiais|공식 채널|官方渠道|ช่องทางทางการ|Kênh chính thức
 Terms of Service|Termos de Serviço|이용약관|服务条款|ข้อกำหนดการให้บริการ|Điều khoản dịch vụ
 Privacy Policy|Política de Privacidade|개인정보 처리방침|隐私政策|นโยบายความเป็นส่วนตัว|Chính sách bảo mật
-Prepare for an unforgiving world of conquest. Strengthen your character, unite your allies, and dominate the battlefield in CROWS GLOBAL.|Prepare-se para um mundo implacável de conquistas. Fortaleça seu personagem, una seus aliados e domine o campo de batalha em CROWS GLOBAL.|정복을 위한 가혹한 세계를 맞이하세요. 캐릭터를 강하게 키우고, 동료와 힘을 합쳐 CROWS GLOBAL의 전장을 지배하세요.|准备好迎接一个残酷的征服世界。强化角色，团结盟友，在 CROWS GLOBAL 中主宰战场。|เตรียมพร้อมสำหรับโลกแห่งการพิชิตอันโหดร้าย เสริมความแข็งแกร่งให้ตัวละคร รวมพลังกับพันธมิตร และครองสมรภูมิใน CROWS GLOBAL|Hãy chuẩn bị cho một thế giới chinh phạt khắc nghiệt. Cường hóa nhân vật, đoàn kết đồng minh và thống trị chiến trường trong CROWS GLOBAL.
+Prepare for an unforgiving world of conquest. Strengthen your character, unite your allies, and dominate the battlefield in CROWSA.|Prepare-se para um mundo implacável de conquistas. Fortaleça seu personagem, una seus aliados e domine o campo de batalha em CROWSA.|정복을 위한 가혹한 세계를 맞이하세요. 캐릭터를 강하게 키우고, 동료와 힘을 합쳐 CROWSA의 전장을 지배하세요.|准备好迎接一个残酷的征服世界。强化角色，团结盟友，在 CROWSA 中主宰战场。|เตรียมพร้อมสำหรับโลกแห่งการพิชิตอันโหดร้าย เสริมความแข็งแกร่งให้ตัวละคร รวมพลังกับพันธมิตร และครองสมรภูมิใน CROWSA|Hãy chuẩn bị cho một thế giới chinh phạt khắc nghiệt. Cường hóa nhân vật, đoàn kết đồng minh và thống trị chiến trường trong CROWSA.
 Discover the realm|Descubra o reino|왕국 탐험|探索王国|ค้นพบอาณาจักร|Khám phá vương quốc
 The class compendium|Compêndio de classes|클래스 도감|职业图鉴|สารานุกรมคลาส|Cẩm nang lớp
 Choose your|Escolha sua|당신의|选择你的|เลือก|Chọn
@@ -28,7 +28,7 @@ Five class families. Twelve weapon paths. Discover every stage on the road to Aw
 Beyond the gates|Além dos portões|성문 너머|城门之外|เหนือประตูเมือง|Bên kia cổng thành
 Enter the|Entre no|왕국으로|踏入|ก้าวสู่|Bước vào
 realm|reino|들어가라|王国|อาณาจักร|vương quốc
-Explore the CROWS GLOBAL world preview, from shadowed citadels to the depths of forgotten dungeons.|Conheça o mundo de CROWS GLOBAL, das cidadelas sombrias às profundezas das masmorras esquecidas.|어두운 성채부터 잊힌 던전의 깊은 곳까지 CROWS GLOBAL의 세계를 미리 만나보세요.|预览 CROWS GLOBAL 的世界，从暗影城堡到遗忘地牢深处。|ชมโลกของ CROWS GLOBAL ตั้งแต่ป้อมปราการมืดมิดจนถึงดันเจี้ยนที่ถูกลืม|Xem trước thế giới CROWS GLOBAL, từ thành trì u tối đến những hầm ngục bị lãng quên.
+Explore the CROWSA world preview, from shadowed citadels to the depths of forgotten dungeons.|Conheça o mundo de CROWSA, das cidadelas sombrias às profundezas das masmorras esquecidas.|어두운 성채부터 잊힌 던전의 깊은 곳까지 CROWSA의 세계를 미리 만나보세요.|预览 CROWSA 的世界，从暗影城堡到遗忘地牢深处。|ชมโลกของ CROWSA ตั้งแต่ป้อมปราการมืดมิดจนถึงดันเจี้ยนที่ถูกลืม|Xem trước thế giới CROWSA, từ thành trì u tối đến những hầm ngục bị lãng quên.
 Explore the game|Conheça o jogo|게임 둘러보기|探索游戏|สำรวจเกม|Khám phá trò chơi
 Forge your own path|Forje seu caminho|자신만의 길을 개척하라|开辟自己的道路|สร้างเส้นทางของคุณ|Rèn lối đi riêng
 From across the realm|Por todo o reino|왕국 곳곳에서|来自王国各地|จากทั่วอาณาจักร|Từ khắp vương quốc
@@ -103,7 +103,7 @@ Events & Rewards|Eventos e recompensas|이벤트 및 보상|活动与奖励|ก�
 Discover event announcements. Schedules, rules, and rewards will appear when officially confirmed.|Veja os anúncios de eventos. Datas, regras e recompensas serão exibidas após confirmação oficial.|이벤트 공지를 확인하세요. 일정, 규칙, 보상은 공식 확정 후 공개됩니다.|查看活动公告。日程、规则和奖励将在正式确认后公布。|ติดตามประกาศกิจกรรม กำหนดการ กฎ และรางวัลจะแสดงหลังยืนยันทางการ|Xem thông báo sự kiện. Lịch, thể lệ và phần thưởng sẽ xuất hiện sau khi được xác nhận.
 Guides & Encyclopedia|Guias e enciclopédia|가이드 및 백과사전|指南与百科|คู่มือและสารานุกรม|Hướng dẫn và bách khoa
 Browse the class compendium, portal tutorials, and the reference library.|Consulte o compêndio de classes, os tutoriais do portal e a biblioteca de referência.|클래스 도감, 포털 사용법, 참고 자료를 확인하세요.|浏览职业图鉴、门户教程和参考资料库。|สำรวจสารานุกรมคลาส บทช่วยสอน และคลังข้อมูล|Xem cẩm nang lớp, hướng dẫn sử dụng cổng thông tin và thư viện tham khảo.
-Welcome to Crows Global|Bem-vindo ao Crows Global|Crows Global에 오신 것을 환영합니다|欢迎来到 Crows Global|ยินดีต้อนรับสู่ Crows Global|Chào mừng đến Crows Global
+Welcome to CROWSA|Bem-vindo ao CROWSA|CROWSA에 오신 것을 환영합니다|欢迎来到 CROWSA|ยินดีต้อนรับสู่ CROWSA|Chào mừng đến CROWSA
 Explore the official portal, meet the five class families, and find your place in the shadows.|Explore o portal oficial, conheça as cinco famílias de classes e encontre seu lugar nas sombras.|공식 포털에서 다섯 클래스 계열을 만나고 그림자 속에서 자신의 길을 찾으세요.|探索官方门户，了解五大职业系，在暗影中找到自己的位置。|สำรวจพอร์ทัลทางการ รู้จักห้าสายคลาส และค้นหาที่ของคุณในเงามืด|Khám phá cổng thông tin chính thức, làm quen với năm nhóm lớp và tìm chỗ đứng trong bóng tối.
 Class spotlight: Choose your path|Destaque de classes: escolha seu caminho|클래스 조명: 자신의 길을 선택하세요|职业焦点：选择你的道路|เจาะลึกคลาส: เลือกเส้นทางของคุณ|Tiêu điểm lớp: Chọn con đường của bạn
 Discover every weapon specialization and follow its progression from initiation to Awakening.|Descubra todas as especializações de armas e acompanhe a progressão do início ao Despertar.|모든 무기 전문화와 시작부터 각성까지의 성장 경로를 확인하세요.|了解所有武器专精与从起步到觉醒的进阶路线。|สำรวจความชำนาญทุกอาวุธและความก้าวหน้าตั้งแต่เริ่มต้นจนตื่นพลัง|Khám phá mọi chuyên môn vũ khí và theo dõi tiến trình từ khởi đầu đến Thức tỉnh.
@@ -131,13 +131,13 @@ Official equipment and item entries are not yet available.|As informações ofic
 Item catalog|Catálogo de itens|아이템 목록|道具目录|แค็ตตาล็อกไอเทม|Danh mục vật phẩm
 The catalog will be populated when official item information is available.|O catálogo será preenchido quando houver informações oficiais dos itens.|공식 아이템 정보가 제공되면 목록에 추가됩니다.|取得官方道具信息后将更新目录。|แค็ตตาล็อกจะอัปเดตเมื่อมีข้อมูลไอเทมทางการ|Danh mục sẽ được cập nhật khi có thông tin vật phẩm chính thức.
 Bestiary|Bestiário|몬스터 도감|怪物图鉴|สารานุกรมสัตว์ประหลาด|Sách quái vật
-Official creature profiles are not yet available. Artwork is conceptual.|Os perfis oficiais de criaturas ainda não estão disponíveis. As imagens são conceituais.|몬스터의 공식 정보는 아직 공개되지 않았습니다. 이미지는 콘셉트 아트입니다.|官方生物档案尚未发布。美术为概念图。|ยังไม่มีข้อมูลสิ่งมีชีวิตทางการ ภาพเป็นงานคอนเซ็ปต์|Chưa có hồ sơ sinh vật chính thức. Hình ảnh là tranh ý tưởng.
+Official creature profiles are not yet available.|Os perfis oficiais de criaturas ainda não estão disponíveis.|몬스터의 공식 정보는 아직 공개되지 않았습니다.|官方生物档案尚未发布。|ยังไม่มีข้อมูลสิ่งมีชีวิตทางการ|Chưa có hồ sơ sinh vật chính thức.
 Using the class compendium|Como usar o compêndio de classes|클래스 도감 사용법|如何使用职业图鉴|วิธีใช้สารานุกรมคลาส|Cách dùng cẩm nang lớp
 Select a family icon, choose one of its weapons, then select a stage or skill preview.|Selecione o ícone de uma família, escolha uma arma e depois uma etapa ou prévia de habilidade.|계열 아이콘과 무기를 선택한 후 단계 또는 스킬 미리보기를 선택하세요.|选择职业系图标和一种武器，再选择阶段或技能预览。|เลือกไอคอนสายคลาส เลือกอาวุธ แล้วเลือกขั้นหรือตัวอย่างทักษะ|Chọn biểu tượng nhóm lớp, chọn vũ khí rồi chọn một giai đoạn hoặc bản xem trước kỹ năng.
 Find the information you need|Encontre as informações que você precisa|필요한 정보 찾기|查找所需信息|ค้นหาข้อมูลที่คุณต้องการ|Tìm thông tin bạn cần
 Use guide categories for focused results or search for a specific weapon progression.|Use as categorias dos guias ou pesquise a progressão de uma arma específica.|가이드 카테고리를 이용하거나 특정 무기의 성장 경로를 검색하세요.|使用指南类别筛选，或搜索特定武器的进阶路线。|ใช้หมวดหมู่คู่มือหรือค้นหาเส้นทางพัฒนาอาวุธที่ต้องการ|Dùng danh mục hướng dẫn hoặc tìm hướng tiến cấp của một vũ khí cụ thể.
-The World of Crows|O mundo de Crows|Crows의 세계|Crows 的世界|โลกของ Crows|Thế giới Crows
-Explore the game overview, the class compendium, and a first look at the world through original concept art.|Conheça o jogo, consulte o compêndio de classes e veja o mundo em artes conceituais originais.|게임 개요와 클래스 도감을 살펴보고 오리지널 콘셉트 아트로 세계를 미리 만나보세요.|探索游戏概览、职业图鉴，并通过原创概念美术初览世界。|ดูภาพรวมเกม สารานุกรมคลาส และภาพคอนเซ็ปต์ต้นฉบับของโลกเกม|Xem tổng quan trò chơi, cẩm nang lớp và chiêm ngưỡng thế giới qua tranh ý tưởng gốc.
+The World of CROWSA|O mundo de CROWSA|CROWSA의 세계|CROWSA 的世界|โลกของ CROWSA|Thế giới CROWSA
+Explore the game overview, the class compendium, and every weapon path up to Awakening.|Conheça o jogo, o compêndio de classes e cada caminho de arma até o Despertar.|게임 개요와 클래스 도감, 그리고 각성까지 이어지는 모든 무기 경로를 살펴보세요.|探索游戏概览、职业图鉴，以及通往觉醒的每条武器路线。|ดูภาพรวมเกม สารานุกรมคลาส และทุกเส้นทางอาวุธจนถึงการตื่นพลัง|Xem tổng quan trò chơi, cẩm nang lớp và mọi hướng vũ khí cho đến Thức tỉnh.
 Game overview|Visão geral do jogo|게임 개요|游戏概览|ภาพรวมเกม|Tổng quan trò chơi
 Find your place in the realm|Encontre seu lugar no reino|왕국에서 자신의 자리를 찾으세요|在王国中找到你的归属|ค้นหาที่ของคุณในอาณาจักร|Tìm chỗ đứng trong vương quốc
 Start with the class compendium to see the confirmed weapon paths and Awakening stages.|Comece pelo compêndio de classes para ver as rotas de armas confirmadas e as etapas de Despertar.|클래스 도감에서 확정된 무기 경로와 각성 단계를 확인하세요.|先查阅职业图鉴，了解已确认的武器路线和觉醒阶段。|เริ่มจากสารานุกรมคลาสเพื่อดูเส้นทางอาวุธและขั้นตื่นพลังที่ยืนยันแล้ว|Bắt đầu với cẩm nang lớp để xem các hướng vũ khí và giai đoạn Thức tỉnh đã xác nhận.
@@ -179,15 +179,11 @@ Character|Personagem|캐릭터|角色|ตัวละคร|Nhân vật
 Representative|Representante|대표 캐릭터|代表角色|ตัวแทน|Đại diện
 Guild points|Pontos da guilda|길드 점수|公会积分|คะแนนกิลด์|Điểm bang hội
 PvP points|Pontos de PvP|PvP 점수|PvP 积分|คะแนน PvP|Điểm PvP
-Original concept art and a home for future trailers, gameplay footage, and screenshots.|Arte conceitual original e espaço para futuros trailers, vídeos de jogo e capturas de tela.|오리지널 콘셉트 아트와 향후 공개될 트레일러, 플레이 영상 및 스크린샷입니다.|原创概念美术，以及未来的预告片、实机视频和截图。|ภาพคอนเซ็ปต์ต้นฉบับและพื้นที่สำหรับตัวอย่างเกม วิดีโอการเล่น และภาพหน้าจอในอนาคต|Tranh ý tưởng gốc và nơi đăng trailer, video chơi và ảnh chụp màn hình sau này.
+Class artwork and a home for future trailers, gameplay footage, and screenshots.|Artes das classes e espaço para futuros trailers, vídeos de jogo e capturas de tela.|클래스 아트와 향후 공개될 트레일러, 플레이 영상 및 스크린샷입니다.|职业美术，以及未来的预告片、实机视频和截图。|ภาพคลาสและพื้นที่สำหรับตัวอย่างเกม วิดีโอการเล่น และภาพหน้าจอในอนาคต|Hình ảnh các lớp và nơi đăng trailer, video chơi và ảnh chụp màn hình sau này.
 Artwork|Arte|아트워크|美术作品|ภาพอาร์ต|Tranh nghệ thuật
 Screenshots|Capturas de tela|스크린샷|游戏截图|ภาพหน้าจอ|Ảnh chụp màn hình
 Trailers|Trailers|트레일러|预告片|ตัวอย่างเกม|Trailer
 Gameplay|Jogabilidade|게임 플레이|实机演示|การเล่นเกม|Lối chơi
-The Raven Knight|O Cavaleiro Corvo|까마귀 기사|渡鸦骑士|อัศวินอีกา|Hiệp sĩ Quạ
-Citadel in the mist|Cidadela na névoa|안개 속 성채|雾中城堡|ป้อมปราการในหมอก|Thành trì trong sương
-Clash of steel|Choque de aço|강철의 격돌|钢铁交锋|การปะทะแห่งเหล็กกล้า|Thép giao tranh
-Beneath the citadel|Sob a cidadela|성채 아래|城堡之下|ใต้ป้อมปราการ|Bên dưới thành trì
 Approved media will appear here once supplied.|A mídia aprovada aparecerá aqui assim que for disponibilizada.|승인된 미디어는 제공되는 대로 여기에 표시됩니다.|获批媒体将在提供后显示于此。|สื่อที่ได้รับอนุมัติจะแสดงที่นี่เมื่อพร้อม|Nội dung được duyệt sẽ xuất hiện tại đây khi có sẵn.
 Stand together|Lute lado a lado|함께 나아가세요|并肩同行|ยืนหยัดไปด้วยกัน|Sát cánh bên nhau
 A space for players, creators, and official community updates.|Um espaço para jogadores, criadores e novidades oficiais da comunidade.|플레이어, 크리에이터, 공식 커뮤니티 소식을 위한 공간입니다.|玩家、创作者与官方社区动态的交流空间。|พื้นที่สำหรับผู้เล่น ครีเอเตอร์ และข่าวชุมชนทางการ|Không gian dành cho người chơi, nhà sáng tạo và tin tức cộng đồng chính thức.
@@ -279,6 +275,71 @@ Portal information|Informações do portal|포털 정보|门户信息|ข้อ�
 This preview does not provide a game account, downloadable client, or game services. Acceptance in the registration demo is for testing the form only.|Esta prévia não oferece conta, cliente para download nem serviços do jogo. O aceite no cadastro de demonstração serve apenas para testar o formulário.|이 미리보기는 게임 계정, 다운로드 클라이언트 또는 게임 서비스를 제공하지 않습니다. 가입 데모의 동의는 양식 테스트용입니다.|此预览不提供游戏账号、客户端或游戏服务。注册演示中的接受操作仅用于测试表单。|ตัวอย่างนี้ไม่ให้บริการบัญชีเกม ไคลเอนต์ดาวน์โหลด หรือบริการเกม การยอมรับเงื่อนไขในการสมัครสาธิตใช้เพื่อทดสอบแบบฟอร์มเท่านั้น|Bản xem trước không cung cấp tài khoản, ứng dụng để tải hay dịch vụ trò chơi. Chấp thuận trong đăng ký thử chỉ để kiểm thử biểu mẫu.
 Language and icon preferences stay in this browser. Demo account names stay in memory for the current session. Credentials and support submissions are not sent to a server.|As preferências de idioma e ícones ficam neste navegador. Nomes de contas de demonstração ficam na memória durante a sessão. Credenciais e mensagens de suporte não são enviadas ao servidor.|언어와 아이콘 설정은 이 브라우저에 저장됩니다. 데모 계정 이름은 현재 세션에만 남습니다. 인증 정보와 문의 내용은 서버로 전송되지 않습니다.|语言与图标偏好保存在此浏览器。演示账号名称仅在当前会话中保留。凭据和支持表单不发送至服务器。|การตั้งค่าภาษาและไอคอนเก็บไว้ในเบราว์เซอร์นี้ ชื่อบัญชีสาธิตอยู่ในหน่วยความจำของเซสชันปัจจุบันเท่านั้น ข้อมูลเข้าสู่ระบบและคำร้องไม่ถูกส่งไปยังเซิร์ฟเวอร์|Tùy chọn ngôn ngữ và biểu tượng được lưu trong trình duyệt. Tên tài khoản thử chỉ lưu trong bộ nhớ của phiên hiện tại. Thông tin đăng nhập và yêu cầu hỗ trợ không được gửi tới máy chủ.
 Official MMORPG Portal|Portal oficial do MMORPG|MMORPG 공식 포털|MMORPG 官方门户|พอร์ทัล MMORPG ทางการ|Cổng MMORPG chính thức
+Webshop|Loja|웹상점|网上商城|เว็บช็อป|Cửa hàng web
+Download|Baixar|다운로드|下载|ดาวน์โหลด|Tải xuống
+Official download links will appear here when available.|Os links oficiais de download aparecerão aqui quando disponíveis.|공식 다운로드 링크가 준비되면 여기에 표시됩니다.|官方下载链接开放后将显示在此处。|ลิงก์ดาวน์โหลดทางการจะแสดงที่นี่เมื่อพร้อมใช้งาน|Liên kết tải chính thức sẽ xuất hiện tại đây khi có.
+The official mobile download is not available yet.|O download oficial para celular ainda não está disponível.|공식 모바일 다운로드는 아직 제공되지 않습니다.|官方移动版下载尚未开放。|ยังไม่มีไฟล์ดาวน์โหลดทางการสำหรับมือถือ|Bản tải chính thức cho di động chưa có.
+Download for PC|Baixar para PC|PC용 다운로드|下载 PC 版|ดาวน์โหลดสำหรับ PC|Tải cho PC
+Download for Mobile|Baixar para celular|모바일용 다운로드|下载移动版|ดาวน์โหลดสำหรับมือถือ|Tải cho di động
+Explore class|Explorar classe|클래스 보기|探索职业|สำรวจคลาส|Khám phá lớp
+No news or events have been published yet.|Nenhuma notícia ou evento foi publicado ainda.|아직 등록된 소식이나 이벤트가 없습니다.|暂无新闻或活动。|ยังไม่มีข่าวหรือกิจกรรม|Chưa có tin tức hoặc sự kiện nào.
+No news has been published yet.|Nenhuma notícia foi publicada ainda.|아직 등록된 소식이 없습니다.|暂无新闻。|ยังไม่มีข่าว|Chưa có tin tức nào.
+Join the CROWSA community on Discord.|Participe da comunidade CROWSA no Discord.|Discord에서 CROWSA 커뮤니티에 참여하세요.|加入 CROWSA 的 Discord 社区。|เข้าร่วมชุมชน CROWSA บน Discord|Tham gia cộng đồng CROWSA trên Discord.
+Join our Discord|Entre no nosso Discord|Discord 참여하기|加入我们的 Discord|เข้าร่วม Discord ของเรา|Tham gia Discord
+Join our Discord Community|Entre na nossa comunidade no Discord|Discord 커뮤니티 참여하기|加入我们的 Discord 社区|เข้าร่วมชุมชน Discord ของเรา|Tham gia cộng đồng Discord
+Discord link coming soon|Link do Discord em breve|Discord 링크 준비 중|Discord 链接即将推出|ลิงก์ Discord เร็ว ๆ นี้|Liên kết Discord sắp có
+GAME|JOGO|게임|游戏|เกม|TRÒ CHƠI
+HELP|AJUDA|도움말|帮助|ช่วยเหลือ|TRỢ GIÚP
+FAQ|Perguntas frequentes|자주 묻는 질문|常见问题|คำถามที่พบบ่อย|Câu hỏi thường gặp
+Create an Account|Criar uma conta|계정 만들기|创建账号|สร้างบัญชี|Tạo tài khoản
+Log in|Entrar|로그인|登录|เข้าสู่ระบบ|Đăng nhập
+Forgot Password|Esqueci a senha|비밀번호 찾기|忘记密码|ลืมรหัสผ่าน|Quên mật khẩu
+Terms of Use|Termos de uso|이용약관|使用条款|ข้อกำหนดการใช้งาน|Điều khoản sử dụng
+Terms|Termos|약관|条款|ข้อกำหนด|Điều khoản
+Privacy|Privacidade|개인정보|隐私|ความเป็นส่วนตัว|Quyền riêng tư
+Last updated|Última atualização|최종 업데이트|最后更新|อัปเดตล่าสุด|Cập nhật lần cuối
+Please use a valid email address. Temporary email services are not accepted.|Use um e-mail válido. Serviços de e-mail temporário não são aceitos.|유효한 이메일 주소를 사용하세요. 임시 이메일은 사용할 수 없습니다.|请使用有效的电子邮箱。不接受临时邮箱。|โปรดใช้อีเมลที่ถูกต้อง ไม่รับอีเมลชั่วคราว|Hãy dùng email hợp lệ. Không chấp nhận email tạm thời.
+No products have been listed yet.|Nenhum produto foi listado ainda.|아직 등록된 상품이 없습니다.|暂无商品。|ยังไม่มีสินค้า|Chưa có sản phẩm nào.
+The CROWSA shop|A loja CROWSA|CROWSA 상점|CROWSA 商店|ร้านค้า CROWSA|Cửa hàng CROWSA
+Browse official CROWSA merchandise and digital goods.|Veja produtos oficiais e itens digitais de CROWSA.|CROWSA 공식 상품과 디지털 상품을 둘러보세요.|浏览 CROWSA 官方周边和数字商品。|เลือกชมสินค้าทางการและสินค้าดิจิทัลของ CROWSA|Xem sản phẩm chính thức và hàng kỹ thuật số của CROWSA.
+Official store|Loja oficial|공식 상점|官方商店|ร้านค้าทางการ|Cửa hàng chính thức
+Announcements, game updates, maintenance information, and event news from the realm.|Comunicados, atualizações do jogo, manutenções e notícias de eventos do reino.|공지, 게임 업데이트, 점검 정보와 이벤트 소식을 확인하세요.|来自王国的公告、游戏更新、维护信息和活动新闻。|ประกาศ อัปเดตเกม ข้อมูลการบำรุงรักษา และข่าวกิจกรรมจากอาณาจักร|Thông báo, cập nhật trò chơi, thông tin bảo trì và tin sự kiện từ vương quốc.
+Discover official event announcements, schedules, and rewards.|Confira anúncios, datas e recompensas dos eventos oficiais.|공식 이벤트 공지, 일정과 보상을 확인하세요.|了解官方活动公告、日程和奖励。|ดูประกาศ กำหนดการ และรางวัลของกิจกรรมทางการ|Khám phá thông báo, lịch và phần thưởng của sự kiện chính thức.
+Find answers about accounts, setup, and game support.|Encontre respostas sobre contas, instalação e suporte do jogo.|계정, 설치 및 게임 지원에 대한 답변을 찾아보세요.|查找有关账号、安装和游戏支持的解答。|ค้นหาคำตอบเกี่ยวกับบัญชี การติดตั้ง และการช่วยเหลือในเกม|Tìm câu trả lời về tài khoản, cài đặt và hỗ trợ trò chơi.
+Browse the leading characters and guilds across the realm.|Veja os principais personagens e guildas do reino.|왕국 최고의 캐릭터와 길드를 확인하세요.|浏览王国中领先的角色和公会。|ดูตัวละครและกิลด์ชั้นนำทั่วอาณาจักร|Xem các nhân vật và bang hội hàng đầu vương quốc.
+CROWSA · Player care|CROWSA · Atendimento ao jogador|CROWSA · 플레이어 지원|CROWSA · 玩家关怀|CROWSA · ดูแลผู้เล่น|CROWSA · Chăm sóc người chơi
+Quick answers|Respostas rápidas|빠른 답변|快速解答|คำตอบด่วน|Trả lời nhanh
+Direct line|Contato direto|직접 문의|直接联系|ติดต่อโดยตรง|Liên hệ trực tiếp
+Contact the team|Fale com a equipe|팀에 문의하기|联系团队|ติดต่อทีมงาน|Liên hệ đội ngũ
+For help that is not covered above, reach our team through one of these channels.|Se precisar de outra ajuda, fale com a equipe por um destes canais.|위에서 답을 찾지 못했다면 아래 채널로 문의하세요.|如果上面没有您需要的内容，请通过以下渠道联系我们。|หากไม่พบคำตอบด้านบน ติดต่อทีมงานผ่านช่องทางเหล่านี้|Nếu cần trợ giúp khác, hãy liên hệ đội ngũ qua các kênh sau.
+CROWSA SUPPORT · Here to help|SUPORTE CROWSA · Aqui para ajudar|CROWSA 고객 지원 · 언제든 도와드립니다|CROWSA 支持 · 随时为您服务|ฝ่ายช่วยเหลือ CROWSA · พร้อมช่วยเหลือ|HỖ TRỢ CROWSA · Sẵn sàng giúp đỡ
+The page you are looking for does not exist or is not available right now.|A página que você procura não existe ou não está disponível no momento.|찾으시는 페이지가 없거나 지금은 이용할 수 없습니다.|您查找的页面不存在或暂时无法访问。|ไม่พบหน้าที่คุณค้นหา หรือยังไม่พร้อมใช้งานในขณะนี้|Trang bạn tìm không tồn tại hoặc hiện không khả dụng.
+Back to home|Voltar ao início|홈으로 돌아가기|返回首页|กลับหน้าแรก|Về trang chủ
+Leaderboard|Classificação|순위표|排行榜|กระดานอันดับ|Bảng xếp hạng
+Ranking category|Categoria do ranking|순위 분류|排名类别|หมวดหมู่อันดับ|Hạng mục xếp hạng
+View full rankings|Ver ranking completo|전체 순위 보기|查看完整排名|ดูอันดับทั้งหมด|Xem bảng xếp hạng đầy đủ
+Search leaderboard|Pesquisar no ranking|순위 검색|搜索排行榜|ค้นหาในอันดับ|Tìm trong bảng xếp hạng
+Skill Preview|Prévia de habilidades|스킬 미리보기|技能预览|ตัวอย่างสกิล|Xem trước kỹ năng
+EXPERIENCE RATE|TAXA DE EXPERIÊNCIA|경험치 배율|经验倍率|อัตราค่าประสบการณ์|TỈ LỆ KINH NGHIỆM
+WEAPON MASTERY|MAESTRIA DE ARMAS|무기 숙련도|武器精通|ความชำนาญอาวุธ|TINH THÔNG VŨ KHÍ
+DROP RATE|TAXA DE DROP|드롭 배율|掉落倍率|อัตราดรอป|TỈ LỆ RƠI ĐỒ
+GOLD RATE|TAXA DE OURO|골드 배율|金币倍率|อัตราโกลด์|TỈ LỆ VÀNG
+Combat showcase|Vitrine de combate|전투 쇼케이스|战斗展示|โชว์การต่อสู้|Trình diễn chiến đấu
+World|Mundo|세계|世界|โลก|Thế giới
+Combat|Combate|전투|战斗|การต่อสู้|Chiến đấu
+Snowy peaks, deep caverns and quiet lakes. A vast world is waiting for you.|Picos nevados, cavernas profundas e lagos tranquilos. Um vasto mundo espera por você.|눈 덮인 봉우리, 깊은 동굴, 고요한 호수. 광활한 세계가 당신을 기다립니다.|雪峰、深邃的洞窟与宁静的湖泊。广阔的世界正等待着你。|ยอดเขาหิมะ ถ้ำลึก และทะเลสาบอันเงียบสงบ โลกอันกว้างใหญ่กำลังรอคุณอยู่|Đỉnh núi tuyết, hang động sâu và những hồ nước yên bình. Một thế giới rộng lớn đang chờ bạn.
+Something ancient wakes beneath the forest. Do not face it alone.|Algo ancestral desperta sob a floresta. Não o enfrente sozinho.|숲 아래에서 고대의 존재가 깨어납니다. 혼자 맞서지 마세요.|古老之物正在森林之下苏醒。切勿独自面对。|บางสิ่งจากยุคโบราณกำลังตื่นขึ้นใต้ผืนป่า อย่าเผชิญหน้ากับมันเพียงลำพัง|Một thực thể cổ xưa đang thức giấc dưới khu rừng. Đừng đối mặt với nó một mình.
+Credits|Créditos|크레딧|版权信息|เครดิต|Ghi công
+Game footage|Imagens do jogo|게임 영상|游戏画面|ภาพจากเกม|Cảnh quay trong trò chơi
+Character art|Arte dos personagens|캐릭터 아트|角色美术|ภาพตัวละคร|Hình ảnh nhân vật
+All rights belong to their respective owners.|Todos os direitos pertencem aos seus respectivos proprietários.|모든 권리는 해당 소유자에게 있습니다.|所有权利归各自所有者所有。|สิทธิ์ทั้งหมดเป็นของเจ้าของที่เกี่ยวข้อง|Mọi quyền thuộc về chủ sở hữu tương ứng.
+NIGHT CROWS footage and character art © WEMADE · MADNGINE. All rights belong to their respective owners.|Imagens e arte dos personagens de NIGHT CROWS © WEMADE · MADNGINE. Todos os direitos pertencem aos seus respectivos proprietários.|NIGHT CROWS 영상 및 캐릭터 아트 © WEMADE · MADNGINE. 모든 권리는 해당 소유자에게 있습니다.|NIGHT CROWS 游戏画面与角色美术 © WEMADE · MADNGINE。所有权利归各自所有者所有。|ภาพจากเกมและภาพตัวละคร NIGHT CROWS © WEMADE · MADNGINE สิทธิ์ทั้งหมดเป็นของเจ้าของที่เกี่ยวข้อง|Cảnh quay và hình ảnh nhân vật NIGHT CROWS © WEMADE · MADNGINE. Mọi quyền thuộc về chủ sở hữu tương ứng.
+Every weapon fights in its own way. See the skills before you choose yours.|Cada arma luta à sua maneira. Veja as habilidades antes de escolher a sua.|무기마다 싸우는 방식이 다릅니다. 선택하기 전에 스킬을 확인하세요.|每种武器都有自己的战斗方式。选择之前，先看看它们的技能。|อาวุธแต่ละชนิดมีวิธีต่อสู้ของตัวเอง ชมสกิลก่อนเลือกอาวุธของคุณ|Mỗi vũ khí có cách chiến đấu riêng. Hãy xem kỹ năng trước khi chọn.
+Reach the final stage of your weapon and let its true form ignite.|Alcance o estágio final da sua arma e desperte sua verdadeira forma.|무기의 마지막 단계에 도달해 진정한 모습을 깨우세요.|到达武器的最终阶段，点燃它的真正形态。|ไปให้ถึงขั้นสุดท้ายของอาวุธ แล้วปลุกร่างที่แท้จริง|Đạt đến giai đoạn cuối của vũ khí và đánh thức hình thái thật sự của nó.
+Steel against steel. Defeat your rivals and carve your name into the rankings.|Aço contra aço. Derrote seus rivais e grave seu nome no ranking.|강철과 강철의 대결. 경쟁자를 쓰러뜨리고 순위에 이름을 새기세요.|钢铁对钢铁。击败对手，将你的名字刻上排行榜。|เหล็กปะทะเหล็ก เอาชนะคู่แข่งและจารึกชื่อของคุณบนอันดับ|Thép chạm thép. Đánh bại đối thủ và khắc tên bạn lên bảng xếp hạng.
+Power in motion|Poder em movimento|움직이는 힘|力量之舞|พลังที่เคลื่อนไหว|Sức mạnh chuyển động
+Pause|Pausar|일시정지|暂停|หยุดชั่วคราว|Tạm dừng
+Play|Reproduzir|재생|播放|เล่น|Phát
 `
 
 const localeColumns=['pt-BR','ko','zh-CN','th','vi']

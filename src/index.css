@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Cinzel:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap');
 @import 'tailwindcss';
 
 @theme {
@@ -11,6 +11,8 @@
   --font-display: 'Cinzel', Georgia, 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Thai', serif;
   --font-condensed: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --font-sans: 'Inter', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Thai', sans-serif;
+  --default-transition-duration: 260ms;
+  --default-transition-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
   --animate-enter: enter 480ms ease-out both;
 }
 
@@ -20,12 +22,20 @@
 }
 
 @layer base {
+  /* Cinzel has no Vietnamese accents. */
+  html[lang='vi'] { --font-display: 'Playfair Display', Georgia, serif; }
+
   html {
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
   body { @apply bg-ink text-ivory font-sans text-sm; }
   button:not(:disabled), summary { cursor: pointer; }
+  a, button, summary, input, select, textarea {
+    transition: color 260ms, background-color 260ms, border-color 260ms, opacity 260ms, scale 160ms;
+  }
+  button:not(:disabled):active { scale: 0.97; }
   ::selection { background: #d2af72; color: #0b0b0c; }
   :lang(ko) { font-family: 'Noto Sans KR', sans-serif; }
   :lang(zh-CN) { font-family: 'Noto Sans SC', sans-serif; }
@@ -49,73 +59,59 @@
 
 }
 
-/* Layered homepage hero (src/HeroScene.tsx) */
-@layer components {
-  .hero-layer {
-    position: absolute;
-    inset: -6%;
-    container-type: size;
-    will-change: transform;
-  }
-  /* Covers its layer like object-fit: cover, so details can be placed in % of the 1536x1024 artwork. */
-  .hero-frame {
-    --hero-x: 0.7;
-    --hero-y: 0.1;
-    --hero-w: max(100cqw, 150cqh);
-    position: absolute;
-    left: calc((100cqw - var(--hero-w)) * var(--hero-x));
-    top: calc((100cqh - var(--hero-w) / 1.5) * var(--hero-y));
-    width: var(--hero-w);
-    max-width: none;
-    height: auto;
-    aspect-ratio: 3 / 2;
-  }
-  @media (width >= 48rem) {
-    .hero-frame { --hero-x: 0.5; --hero-y: 0.03; }
-  }
-  .hero-breathe { transform-origin: 75% 100%; animation: hero-breathe 5s ease-in-out infinite; }
-  .hero-eye {
-    position: absolute;
-    width: 2.6%;
-    aspect-ratio: 1;
-    translate: -50% -50%;
-    background: radial-gradient(closest-side, #ffb45acc, #ff6a1c55 40%, transparent);
-    animation: hero-eye 4s ease-in-out infinite;
-  }
-  .hero-sword {
-    position: absolute;
-    left: 56.4%;
-    top: 74%;
-    width: 27.7%;
-    height: 26%;
-    overflow: hidden;
-    clip-path: polygon(0 29%, 31% 16%, 43% 10%, 50% 0, 57% 10%, 69% 16%, 100% 32%, 98% 49%, 67% 39%, 65% 100%, 31% 100%, 33% 39%, 1% 47%);
-  }
-  .hero-sword::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(105deg, transparent 40%, #ffe9c4a6 50%, transparent 60%);
-    transform: translateX(-100%);
-    animation: hero-glint 6s ease-in-out infinite;
-  }
-  .hero-fog {
-    position: absolute;
-    bottom: -18%;
-    left: 0;
-    width: 90%;
-    height: 48%;
-    background: radial-gradient(closest-side, #8a7c7247, transparent);
-    animation: hero-fog 17s ease-in-out infinite alternate;
-  }
-  .hero-fog-far { left: 35%; animation-duration: 24s; animation-direction: alternate-reverse; }
+/* Smooth page changes (src/transitions.ts) */
+::view-transition-old(root) { animation: page-out 180ms ease-in both; }
+::view-transition-new(root) { animation: page-in 340ms ease-out both; }
+.changing-page .site-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { z-index: 1; }
 
-  /* Class cards (src/TiltCard.tsx) */
+/* Menus, dialogs and FAQ answers opening and closing. Unlayered so the closed state beats utilities. */
+:root { interpolate-size: allow-keywords; }
+.popup { transition: opacity 200ms ease-out, translate 200ms ease-out, display 200ms allow-discrete; }
+.popup[hidden] { opacity: 0; translate: 0 -8px; pointer-events: none; }
+.unfold { overflow: clip; transition: height 280ms ease, padding 280ms ease, opacity 280ms ease, display 280ms allow-discrete; }
+.unfold[hidden] { height: 0; padding-block: 0; opacity: 0; pointer-events: none; }
+dialog, dialog::backdrop { transition: opacity 260ms ease-out, translate 260ms ease-out, scale 260ms ease-out, display 260ms allow-discrete, overlay 260ms allow-discrete; }
+dialog:not([open]), dialog:not([open])::backdrop { opacity: 0; }
+dialog:not([open]) { translate: 0 16px; scale: 0.98; }
+details::details-content { height: 0; overflow: clip; opacity: 0; transition: height 280ms ease, opacity 280ms ease, content-visibility 280ms allow-discrete; }
+details[open]::details-content { height: auto; opacity: 1; }
+@starting-style {
+  .popup:not([hidden]) { opacity: 0; translate: 0 -8px; }
+  .unfold:not([hidden]) { height: 0; padding-block: 0; opacity: 0; }
+  dialog[open] { opacity: 0; translate: 0 16px; scale: 0.98; }
+  dialog[open]::backdrop { opacity: 0; }
+}
+
+/* 3D homepage */
+@layer components {
+  /* Stacked shadows give the letters thickness. */
+  .hero-extrude > * {
+    --x: 1px;
+    --y: 1px;
+    --side: #7d7464;
+    text-shadow:
+      calc(var(--x) * 1) calc(var(--y) * 1) var(--side),
+      calc(var(--x) * 2) calc(var(--y) * 2) var(--side),
+      calc(var(--x) * 3) calc(var(--y) * 3) var(--side),
+      calc(var(--x) * 4) calc(var(--y) * 4) var(--side),
+      calc(var(--x) * 5) calc(var(--y) * 5) #1a0c08,
+      0 14px 28px #000c;
+  }
+  .hero-extrude > :last-child { --side: #6e4a1f; }
+
+  .slab {
+    background: linear-gradient(160deg, #2a1712, #131011 60%);
+    box-shadow: 0 1px 0 #d2af7259 inset, 0 5px 0 #3b2a18, 0 6px 0 #0b0b0c, 0 26px 34px -10px #000;
+  }
+
+  /* Tilting cards (src/TiltCard.tsx) */
   .tilt-card > * {
     height: 100%;
-    transform: perspective(800px) rotateY(calc(var(--tilt-x, 0) * 18deg)) rotateX(calc(var(--tilt-y, 0) * -14deg));
+    transform: perspective(800px) rotateY(calc(var(--tilt-x, 0) * var(--tilt-turn, 18deg))) rotateX(calc(var(--tilt-y, 0) * -14deg));
     transition: transform 180ms ease-out, border-color 150ms;
   }
+  .tilt-wide { --tilt-turn: 7deg; }
   .tilt-card:hover { position: relative; z-index: 1; }
   .tilt-card:hover > * { box-shadow: 0 24px 40px -12px #000, 0 0 28px -6px #d2af7266; }
   .tilt-back { translate: calc(var(--tilt-x, 0) * -16px) calc(var(--tilt-y, 0) * -16px); }
@@ -126,11 +122,259 @@
   @media (prefers-reduced-motion: reduce) {
     .tilt-card > *, .tilt-front { transform: none; }
     .tilt-back { translate: none; }
-    .hero-sword { display: none; }
+  }
+
+  /* Sections swing up into place as they scroll into view, where the browser supports it. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .rise-3d {
+        transform-origin: 50% 100%;
+        animation: rise-3d linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+      .drift-3d { animation: drift-3d linear both; animation-timeline: view(); }
+    }
   }
 }
 
-@keyframes hero-breathe { 50% { transform: scale(1.003, 1.009); } }
-@keyframes hero-eye { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.85; } }
-@keyframes hero-glint { 0%, 60% { transform: translateX(-100%); } 90%, 100% { transform: translateX(100%); } }
-@keyframes hero-fog { from { transform: translateX(-22%); } to { transform: translateX(22%); } }
+/* Look (src/Look.tsx): --look-x / --look-y run from -1 to 1 with the mouse. Text stays still; only scenery moves. */
+@property --look-x { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --look-y { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer components {
+  .look { transition: --look-x 700ms cubic-bezier(0.2, 0.7, 0.2, 1), --look-y 700ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .look-back { transform: perspective(900px) translate3d(calc(var(--look-x) * -16px), calc(var(--look-y) * -8px), 0) rotateY(calc(var(--look-x) * 2.5deg)) scale(1.12); }
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    .look { animation: look-drift 7s ease-in-out infinite alternate; }
+  }
+
+  /* Class stage (src/Classes.tsx) */
+  .class-stage {
+    background:
+      radial-gradient(ellipse 48% 60% at 50% 58%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 75%),
+      linear-gradient(#0b0b0c, #0d0a0a 60%, #0b0b0c);
+  }
+  /* The scenery reaches past its box, over the class buttons, so it must let clicks through. */
+  .stage-rays, .stage-floor, .stage-hero { pointer-events: none; }
+  .stage-rays {
+    position: absolute;
+    inset: -12% -8% 6%;
+    background: repeating-conic-gradient(from 0deg at 50% 50%, color-mix(in srgb, var(--accent) 22%, transparent) 0deg 5deg, transparent 9deg 22deg);
+    mask: radial-gradient(closest-side, #000 10%, transparent 95%);
+    transform: translate(calc(var(--look-x) * 22px), calc(var(--look-y) * 10px));
+    opacity: 0.55;
+  }
+  .stage-floor {
+    position: absolute;
+    left: 50%;
+    bottom: 1%;
+    width: min(118%, 760px);
+    aspect-ratio: 1;
+    transform-origin: 50% 50%;
+    transform: translate(-50%, 41%) perspective(900px) rotateX(calc(74deg + var(--look-y) * 3deg)) rotateZ(calc(var(--look-x) * -14deg));
+    border-radius: 50%;
+    background:
+      repeating-conic-gradient(color-mix(in srgb, var(--accent) 45%, transparent) 0 0.5deg, transparent 0.5deg 15deg),
+      radial-gradient(closest-side, color-mix(in srgb, var(--accent) 55%, transparent), color-mix(in srgb, var(--accent) 12%, #0b0b0c) 55%, transparent);
+    mask: radial-gradient(closest-side, #000 70%, transparent);
+  }
+  .stage-floor span {
+    position: absolute;
+    inset: 12%;
+    border: 5px solid var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 34px var(--accent), 0 0 34px var(--accent) inset;
+    animation: stage-spin 26s linear infinite;
+  }
+  .stage-floor span:nth-child(2) { inset: 19%; border: 14px dashed color-mix(in srgb, var(--accent) 60%, transparent); box-shadow: none; }
+  .stage-floor span:nth-child(3) { inset: 31%; border-width: 2px; animation-direction: reverse; }
+  .stage-hero {
+    position: absolute;
+    inset: 0 0 5%;
+    display: grid;
+    justify-items: center;
+    transform: perspective(1100px) translate3d(calc(var(--look-x) * -16px), calc(var(--look-y) * -6px), 0) rotateY(calc(var(--look-x) * 11deg));
+  }
+  .stage-hero > div {
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: 560 / 602;
+    mask: radial-gradient(ellipse 50% 51% at 50% 49%, #000 66%, transparent 98%);
+  }
+  .stage-enter { animation: stage-enter 750ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .stage-awaken { animation: stage-awaken 1300ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .stage-flash {
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+    background: radial-gradient(closest-side, #fff6dc, #ffc85ccc 22%, #ff8a2a55 48%, transparent);
+    animation: stage-flash 1200ms ease-out both;
+  }
+
+  /* Class art scenes (src/ArtScene.tsx). Sizes follow the scene's own box, so one scene fits banners, cards and full pages. */
+  .art-scene {
+    position: relative;
+    container-type: size;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: radial-gradient(ellipse 60% 85% at var(--middle, 50%) 62%, color-mix(in srgb, var(--glow) 62%, #0b0b0c), color-mix(in srgb, var(--glow) 14%, #0b0b0c) 65%, #0b0b0c);
+  }
+  .art-scene > * { position: absolute; left: 50%; }
+  .art-scene > img {
+    --tall: 128cqh;
+    top: calc(5% + var(--depth) * 5%);
+    height: calc(var(--tall) * (1 - var(--depth) * 0.1));
+    max-width: none;
+    margin-left: calc(var(--x) * var(--tall) * 0.62);
+    z-index: calc(3 - var(--depth));
+    translate: -50%;
+    transform: perspective(900px) translateX(calc(var(--look-x) * (var(--depth) * 14px - 30px))) rotateY(calc(var(--look-x) * 14deg));
+    filter: brightness(calc(1.05 - var(--depth) * 0.22)) drop-shadow(0 14px 16px #000a);
+  }
+  /* Renders come on black: a dark pool behind them hides their edges. */
+  .art-scene > .art-render { --tall: 138cqh; top: -2%; filter: brightness(1.2); mask: radial-gradient(ellipse 48% 56% at 50% 46%, #000 48%, transparent 92%); }
+  .art-scene:has(.art-render) { background: radial-gradient(ellipse 30cqh 62cqh at 50% 58%, #06080b 60%, transparent), radial-gradient(ellipse 75% 95% at 50% 60%, color-mix(in srgb, var(--glow) 80%, #0b0b0c), #0b0b0c); }
+  .art-rays { top: 45%; width: 190cqmax; aspect-ratio: 1; translate: -50% -50%; background: repeating-conic-gradient(color-mix(in srgb, var(--glow) 45%, transparent) 0 4deg, transparent 8deg 20deg); mask: radial-gradient(closest-side, #000, transparent 55%); opacity: 0.5; }
+  .art-ring { top: 14%; height: 86cqh; aspect-ratio: 1; translate: -50%; border: 2px solid color-mix(in srgb, var(--glow) 80%, #fff); border-radius: 50%; opacity: 0.55; box-shadow: 0 0 30px var(--glow), 0 0 30px var(--glow) inset; transform: perspective(700px) rotateY(calc(var(--look-x) * 30deg)) rotateX(calc(var(--look-y) * -24deg)); }
+  /* Wide banners keep their text on the left, so the figures move right and come closer. */
+  @container (min-aspect-ratio: 5/2) {
+    .art-scene > * { left: var(--shift, 79%); }
+    .art-scene > img { --tall: 172cqh; }
+  }
+
+  /* Class cards: the hero steps out of the frame under the mouse. */
+  .pop-card { position: relative; transform-style: preserve-3d; }
+  .pop-hero {
+    position: absolute;
+    left: 50%;
+    bottom: 25%;
+    height: 96%;
+    max-width: none;
+    pointer-events: none;
+    opacity: 0;
+    translate: -50% 12%;
+    scale: 0.86;
+    transform: translateX(calc(var(--tilt-x, 0) * 34px));
+    filter: drop-shadow(0 22px 18px #000d);
+    transition: opacity 260ms ease, translate 420ms cubic-bezier(0.2, 0.8, 0.2, 1), scale 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (hover: hover) {
+    .pop-card:hover .pop-hero, .pop-card:focus-within .pop-hero { opacity: 1; translate: -50% 0; scale: 1; }
+    .pop-card:hover video, .pop-card:focus-within video { filter: blur(7px) brightness(0.55); }
+  }
+
+  /* Feature slider (src/Features.tsx) */
+  .feature-scene:not(.feature-on) * { animation-play-state: paused; }
+
+  .feature-scene { position: absolute; inset: 0; z-index: -20; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 1000ms ease, visibility 0s 1000ms; }
+  .feature-scene.feature-on { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .feature-scene > * { position: absolute; }
+  /* Anchored to the bottom so that the footage keeps its owner's mark. */
+  .feature-clip { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  .feature-combat { inset: 0; background: radial-gradient(ellipse 60% 70% at 50% 70%, #6b2410, #1f0d08 55%, #0b0b0c 85%); }
+  .feature-combat canvas { width: 100%; height: 100%; }
+  .feature-awakening { inset: 0; background: radial-gradient(ellipse 70% 70% at 50% 60%, #6b4512, #1d1208 60%, #0b0b0c); }
+  .feature-awakening video {
+    position: absolute;
+    top: -2%;
+    left: 24%;
+    height: 112%;
+    aspect-ratio: 560 / 602;
+    max-width: none;
+    object-fit: cover;
+    translate: -50%;
+    mask: radial-gradient(ellipse 50% 52% at 50% 48%, #000 45%, transparent 97%);
+    transform: perspective(1200px) translateX(calc(var(--look-x) * -22px)) rotateY(calc(var(--look-x) * 9deg));
+  }
+  .feature-awakening video + video { left: 76%; }
+  @media (max-width: 767px) {
+    .feature-awakening video { left: 50%; }
+    .feature-awakening video + video { display: none; }
+  }
+  .feature-text { grid-area: 1 / 1; width: 100%; }
+  .feature-text > * { opacity: 0; transition: opacity 260ms ease; }
+  .feature-text.feature-on > * { opacity: 1; transition: opacity 800ms ease 500ms; }
+  .feature-text.feature-on > :nth-child(2) { transition-delay: 800ms; }
+  .feature-text.feature-on > :nth-child(3) { transition-delay: 1100ms; }
+  .feature-title {
+    padding-block: 0.12em;
+    line-height: 1.1;
+    color: transparent;
+    background: linear-gradient(#fffaf0 20%, #f0d9ac 52%, #b98a45 86%);
+    background-clip: text;
+    filter: drop-shadow(0 3px 2px #000c) drop-shadow(0 0 26px #ff9d3c80);
+  }
+  .feature-button { min-width: 190px; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); }
+  .feature-marker { display: grid; width: 34px; height: 44px; place-items: center; cursor: pointer; }
+  .feature-marker span { width: 5px; height: 12px; background: #e9cb92; opacity: 0.5; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); transition: all 400ms ease; }
+  .feature-marker:hover span { opacity: 1; }
+  .feature-marker[aria-current] span { width: 26px; height: 26px; opacity: 1; background: #fff3d6; clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); }
+
+  /* Combat carousel (src/Showcase.tsx) */
+  .reel { position: relative; height: clamp(200px, 34vw, 500px); perspective: 1500px; perspective-origin: calc(50% + var(--look-x) * 6%) calc(45% + var(--look-y) * 6%); }
+  .reel-card {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    max-width: 92vw;
+    overflow: hidden;
+    border: 1px solid #4a3a24;
+    background: #060606;
+    transform: translateX(calc(-50% + var(--offset) * 56%)) translateZ(calc(var(--distance) * -330px)) rotateY(calc(var(--offset) * -34deg));
+    filter: brightness(calc(1 - var(--distance) * 0.3));
+    transition: transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 800ms, filter 800ms, border-color 800ms;
+  }
+  .reel-active { border-color: #d2af72; box-shadow: 0 40px 70px -20px #000, 0 0 70px -18px #ff7a3a; }
+
+  /* Ranking podium (src/Rankings.tsx) */
+  .podium { background: radial-gradient(ellipse 60% 80% at 50% 70%, #57391a, #17110c 60%, #0f0e0e); }
+  .podium-place { --rise: 132px; position: relative; display: flex; flex: 1 1 0; min-width: 0; flex-direction: column; align-items: center; animation: podium-rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .podium-1 { --rise: 200px; order: 2; animation-delay: 240ms; }
+  .podium-2 { --rise: 164px; order: 1; animation-delay: 120ms; }
+  .podium-3 { order: 3; }
+  .podium-hero {
+    height: clamp(150px, 26vw, 270px);
+    max-width: 118%;
+    margin-bottom: -26px;
+    position: relative;
+    z-index: 1;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 10px #000b);
+    transform: perspective(800px) translateX(calc(var(--look-x) * -9px)) rotateY(calc(var(--look-x) * 14deg));
+  }
+  .podium-1 .podium-hero { height: clamp(170px, 30vw, 310px); }
+  .podium-block {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: var(--rise);
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 6px 10px;
+    border-top: 1px solid #e9cb92;
+    background: linear-gradient(#3a2a18, #16110d);
+    box-shadow: 0 0 40px -12px #d2af72;
+  }
+  .podium-block::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 100%;
+    height: 34px;
+    transform-origin: 50% 100%;
+    transform: perspective(260px) rotateX(52deg);
+    background: linear-gradient(#6b4e28, #a47d45);
+  }
+}
+
+@keyframes look-drift { from { --look-x: -0.7; --look-y: -0.3; } to { --look-x: 0.7; --look-y: 0.3; } }
+@keyframes stage-spin { to { transform: rotate(360deg); } }
+@keyframes stage-enter { from { opacity: 0; transform: perspective(1000px) translateX(calc(var(--side) * 160px)) translateZ(-260px) rotateY(calc(var(--side) * -55deg)); } }
+@keyframes stage-awaken { 0% { opacity: 0; transform: scale(0.72); filter: brightness(5); } 30% { opacity: 1; filter: brightness(3.2); } 100% { filter: brightness(1); } }
+@keyframes stage-flash { 0% { opacity: 0; transform: scale(0.2); } 18% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes podium-rise { from { opacity: 0; transform: translateY(80px); } }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes rise-3d { from { opacity: 0.2; transform: perspective(1200px) translateY(60px) rotateX(22deg) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes drift-3d { from { transform: scale(1.25) translateY(-8%); } to { transform: scale(1.25) translateY(8%); } }

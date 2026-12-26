@@ -10,7 +10,7 @@ export const locales = [
   ['en', 'EN'], ['pt-BR', 'Português'], ['ko', '한국어'], ['zh-CN', '简体中文'], ['th', 'ไทย'], ['vi', 'Tiếng Việt'],
 ] as const
 
-const shared = [...navigation.map(([name]) => name), 'Login', 'Register', 'Register now', 'Download game', 'Explore classes', 'Stand tall.', 'Conquer all.', 'The call of the crows', 'Gather your allies, unleash your power, and shape the fate of a world forged through war. Your destiny begins in CROWS GLOBAL.', 'The latest from the realm', 'View all news', 'News & Events', 'Announcements', 'Updates', 'Patch Notes']
+const shared = [...navigation.map(([name]) => name), 'Login', 'Register', 'Register now', 'Download game', 'Explore classes', 'Stand tall.', 'Conquer all.', 'The call of the crows', 'Gather your allies, unleash your power, and shape the fate of a world forged through war. Your destiny begins in CROWSA.', 'The latest from the realm', 'View all news', 'News & Events', 'Announcements', 'Updates', 'Patch Notes']
 export const localeOverrides: Record<string, Record<string, string>> = {
   'pt-BR': { Contact: 'Contato', Email: 'E-mail', Discord: 'Discord', 'Talk to the team': 'Fale com a equipe' },
   'pt-PT': { Contact: 'Contacto', Email: 'E-mail', Discord: 'Discord', 'Talk to the team': 'Fale com a equipa' },
@@ -20,12 +20,12 @@ export const localeOverrides: Record<string, Record<string, string>> = {
   vi: { Contact: 'Liên hệ', Email: 'Email', Discord: 'Discord', 'Talk to the team': 'Trò chuyện với đội ngũ' },
 }
 const translations: Record<string, string[]> = {
-  'pt-BR': ['Início','Jogo','Classes','Notícias','Eventos','Ranking','Comunidade','Mídia','Guias','Suporte','Entrar','Cadastrar','Cadastre-se','Baixar o jogo','Explorar classes','Mantenha-se firme.','Conquiste tudo.','O chamado dos corvos','Reúna seus aliados, libere seu poder e molde o destino de um mundo forjado pela guerra. Seu destino começa em CROWS GLOBAL.','Novidades do reino','Todas as notícias','Notícias e eventos','Comunicados','Atualizações','Notas de atualização'],
-  'pt-PT': ['Início','Jogo','Classes','Notícias','Eventos','Classificações','Comunidade','Multimédia','Guias','Apoio','Iniciar sessão','Registar','Regista-te','Transferir o jogo','Explorar classes','Mantém-te firme.','Conquista tudo.','O chamamento dos corvos','Reúne os teus aliados, liberta o teu poder e molda o destino de um mundo forjado pela guerra. O teu destino começa em CROWS GLOBAL.','Novidades do reino','Todas as notícias','Notícias e eventos','Comunicados','Atualizações','Notas de atualização'],
-  ko: ['홈','게임','클래스','소식','이벤트','순위','커뮤니티','미디어','가이드','고객 지원','로그인','가입','지금 가입','게임 다운로드','클래스 탐색','우뚝 서라.','모두 정복하라.','까마귀들의 부름','동료들과 힘을 모아 전쟁으로 빚어진 세계의 운명을 바꿔라. 당신의 운명은 CROWS GLOBAL에서 시작된다.','왕국의 최신 소식','모든 소식','소식 및 이벤트','공지','업데이트','패치 노트'],
-  'zh-CN': ['首页','游戏','职业','新闻','活动','排行榜','社区','媒体','指南','支持','登录','注册','立即注册','下载游戏','探索职业','屹立不倒。','征服一切。','群鸦的召唤','集结盟友，释放力量，改写这片由战争铸造的世界命运。你的命运始于 CROWS GLOBAL。','王国最新消息','查看所有新闻','新闻与活动','公告','更新','补丁说明'],
-  th: ['หน้าแรก','เกม','คลาส','ข่าว','กิจกรรม','อันดับ','ชุมชน','สื่อ','คู่มือ','ช่วยเหลือ','เข้าสู่ระบบ','สมัคร','สมัครเลย','ดาวน์โหลดเกม','สำรวจคลาส','ยืนหยัดอย่างสง่างาม','พิชิตทุกสิ่ง','เสียงเรียกแห่งเหล่ากา','รวมพลังกับพันธมิตร ปลดปล่อยพลังของคุณ และกำหนดชะตาของโลกที่หล่อหลอมด้วยสงคราม จุดเริ่มต้นชะตาของคุณอยู่ที่ CROWS GLOBAL','ข่าวล่าสุดจากอาณาจักร','ดูข่าวทั้งหมด','ข่าวสารและกิจกรรม','ประกาศ','อัปเดต','บันทึกแพตช์'],
-  vi: ['Trang chủ','Trò chơi','Lớp','Tin tức','Sự kiện','Xếp hạng','Cộng đồng','Thư viện','Hướng dẫn','Hỗ trợ','Đăng nhập','Đăng ký','Đăng ký ngay','Tải trò chơi','Khám phá lớp','Đứng vững hiên ngang.','Chinh phục tất cả.','Tiếng gọi của bầy quạ','Tập hợp đồng minh, giải phóng sức mạnh và định đoạt số phận của thế giới được tôi luyện bởi chiến tranh. Định mệnh của bạn bắt đầu tại CROWS GLOBAL.','Tin mới từ vương quốc','Xem tất cả tin','Tin tức và sự kiện','Thông báo','Cập nhật','Ghi chú bản vá'],
+  'pt-BR': ['Início','Jogo','Classes','Notícias','Eventos','Ranking','Comunidade','Mídia','Guias','Suporte','Entrar','Cadastrar','Cadastre-se','Baixar o jogo','Explorar classes','Mantenha-se firme.','Conquiste tudo.','O chamado dos corvos','Reúna seus aliados, libere seu poder e molde o destino de um mundo forjado pela guerra. Seu destino começa em CROWSA.','Novidades do reino','Todas as notícias','Notícias e eventos','Comunicados','Atualizações','Notas de atualização'],
+  'pt-PT': ['Início','Jogo','Classes','Notícias','Eventos','Classificações','Comunidade','Multimédia','Guias','Apoio','Iniciar sessão','Registar','Regista-te','Transferir o jogo','Explorar classes','Mantém-te firme.','Conquista tudo.','O chamamento dos corvos','Reúne os teus aliados, liberta o teu poder e molda o destino de um mundo forjado pela guerra. O teu destino começa em CROWSA.','Novidades do reino','Todas as notícias','Notícias e eventos','Comunicados','Atualizações','Notas de atualização'],
+  ko: ['홈','게임','클래스','소식','이벤트','순위','커뮤니티','미디어','가이드','고객 지원','로그인','가입','지금 가입','게임 다운로드','클래스 탐색','우뚝 서라.','모두 정복하라.','까마귀들의 부름','동료들과 힘을 모아 전쟁으로 빚어진 세계의 운명을 바꿔라. 당신의 운명은 CROWSA에서 시작된다.','왕국의 최신 소식','모든 소식','소식 및 이벤트','공지','업데이트','패치 노트'],
+  'zh-CN': ['首页','游戏','职业','新闻','活动','排行榜','社区','媒体','指南','支持','登录','注册','立即注册','下载游戏','探索职业','屹立不倒。','征服一切。','群鸦的召唤','集结盟友，释放力量，改写这片由战争铸造的世界命运。你的命运始于 CROWSA。','王国最新消息','查看所有新闻','新闻与活动','公告','更新','补丁说明'],
+  th: ['หน้าแรก','เกม','คลาส','ข่าว','กิจกรรม','อันดับ','ชุมชน','สื่อ','คู่มือ','ช่วยเหลือ','เข้าสู่ระบบ','สมัคร','สมัครเลย','ดาวน์โหลดเกม','สำรวจคลาส','ยืนหยัดอย่างสง่างาม','พิชิตทุกสิ่ง','เสียงเรียกแห่งเหล่ากา','รวมพลังกับพันธมิตร ปลดปล่อยพลังของคุณ และกำหนดชะตาของโลกที่หล่อหลอมด้วยสงคราม จุดเริ่มต้นชะตาของคุณอยู่ที่ CROWSA','ข่าวล่าสุดจากอาณาจักร','ดูข่าวทั้งหมด','ข่าวสารและกิจกรรม','ประกาศ','อัปเดต','บันทึกแพตช์'],
+  vi: ['Trang chủ','Trò chơi','Lớp','Tin tức','Sự kiện','Xếp hạng','Cộng đồng','Thư viện','Hướng dẫn','Hỗ trợ','Đăng nhập','Đăng ký','Đăng ký ngay','Tải trò chơi','Khám phá lớp','Đứng vững hiên ngang.','Chinh phục tất cả.','Tiếng gọi của bầy quạ','Tập hợp đồng minh, giải phóng sức mạnh và định đoạt số phận của thế giới được tôi luyện bởi chiến tranh. Định mệnh của bạn bắt đầu tại CROWSA.','Tin mới từ vương quốc','Xem tất cả tin','Tin tức và sự kiện','Thông báo','Cập nhật','Ghi chú bản vá'],
 }
 const formKeys = ['Username','Email address','Username or email','Password','Confirm password','Remember me','Forgot password?','Show password','Hide password','Send request','Send ticket','Search','All','Continue','Subject','Message','Category']
 const formTranslations: Record<string, string[]> = {
@@ -80,23 +80,14 @@ const weaponCodes: Record<string,string> = {
   Orb:'Orb',
   Cannon:'Cannon',
 }
-const stageGrades: Record<string,string[]> = {
+// The five progression stages, in order. Grade1 art is the base class before the first stage.
+const stageGrades = ['Grade3','Grade4','Grade5','Grade6','Grade6_Awakening']
+// There is no Grade4 icon for the Two-handed Sword, so its first two stages use the lower icons.
+const stageIconGrades: Record<string,string[]> = {
   'Two-handed Sword':['Grade1','Grade3','Grade5','Grade6','Grade6_Awakening'],
-  Spear:['Grade3','Grade4','Grade5','Grade6','Grade6_Awakening'],
-  'One-handed Sword':['Grade1','Grade3','Grade4','Grade5','Grade6_Awakening'],
-  'Twin Sword':['Grade3','Grade4','Grade5','Grade6','Grade6_Awakening'],
-  Gauntlet:['Grade3','Grade4','Grade5','Grade6','Grade6_Awakening'],
-  Bow:['Grade1','Grade3','Grade4','Grade5','Grade6_Awakening'],
-  Dagger:['Grade3','Grade4','Grade5','Grade6','Grade6_Awakening'],
-  Rapier:['Grade3','Grade4','Grade5','Grade6','Grade6_Awakening'],
-  Staff:['Grade1','Grade3','Grade4','Grade5','Grade6_Awakening'],
-  Wand:['Grade3','Grade4','Grade5','Grade6','Grade6_Awakening'],
-  Orb:['Grade3','Grade4','Grade5','Grade6','Grade6_Awakening'],
-  Cannon:['Grade1','Grade3','Grade4','Grade5','Grade6_Awakening'],
 }
-const stageCharacterGrades: Record<string,(string | undefined)[]> = {
-  Spear:['Grade3','Grade4','Grade5',undefined,'Grade6_Awakening'],
-}
+// There is no Grade6 still image for the Spear; its video is shown without one.
+const missingStills = ['Spear_Grade6']
 const activeSkillIds: Record<string,string[]> = {
   'Two-handed Sword':['111001','111002','111003','111004','111005','111006','111008','111009','111010'],
   Spear:['121003','121004','121006','121007','121008','121009','121010','121011'],
@@ -126,9 +117,9 @@ const weapon = (name: string, icon: string, ...stages: string[]): Weapon => ({
   name,
   icon,
   image: weaponCodes[name] && (name==='Cannon'?'/art/icons/PcClass_Cannon_Grade6.png':`/art/icons/PcClass_${weaponCodes[name]}_Grade3.png`),
-  stageImages: weaponCodes[name] ? stageGrades[name]?.map(grade=>`/art/icons/PcClass_${weaponCodes[name]}_${grade}.png`) : undefined,
-  stageCharacterImages: weaponCodes[name] ? (stageCharacterGrades[name] ?? stageGrades[name])?.map(grade=>grade?`/art/icons/PcClass_${weaponCodes[name]}_${grade}.webp`:undefined) : undefined,
-  stageCharacterVideos: weaponCodes[name] ? stageGrades[name]?.map(grade=>`/art/icons/PcClass_${weaponCodes[name]}_${grade}.webm`) : undefined,
+  stageImages: weaponCodes[name] ? (stageIconGrades[name] ?? stageGrades).map(grade=>`/art/icons/PcClass_${weaponCodes[name]}_${grade}.png`) : undefined,
+  stageCharacterImages: weaponCodes[name] ? stageGrades.map(grade=>missingStills.includes(`${weaponCodes[name]}_${grade}`)?undefined:`/art/icons/PcClass_${weaponCodes[name]}_${grade}.webp`) : undefined,
+  stageCharacterVideos: weaponCodes[name] ? stageGrades.map(grade=>`/art/icons/PcClass_${weaponCodes[name]}_${grade}.webm`) : undefined,
   skills: activeSkillIds[name]?.map((id,i)=>({name:`Skill ${String(i+1).padStart(2,'0')}`,image:`/art/icons/PcSkillPackGroup_Active_${weaponCodes[name]}_${id}.png`})) ?? defaultSkillNames.map(skill=>({name:skill})),
   skillPreviews: (skillPreviewFiles[name] ?? []).map(file=>`/art/skill-preview/${file}`),
   stages,
@@ -138,23 +129,23 @@ export const families: ClassFamily[] = [
     weapon('Two-handed Sword','sword','Vanguard','General','Grand General','Eternal Commander','Awakening: Eternal Commander'),
     weapon('Spear','spear','Spearman','Impaler','Sin Impaler','Fatal Lord','Awakening: Fatal Lord'),
   ] },
-  { name: 'SWORDMAN', art: 'swordman', image: '/art/Crusader-Male.webp', icon: 'blades', iconImage: '/art/icons/PcClass_DualShortSword_Grade3.png', role: 'Precision & discipline', description: 'A study in precision, from shield-bearing swordplay to twin blades and armored fists.', weapons: [
+  { name: 'SWORDMAN', art: 'swordman', image: '/art/Crusader-Male.webp', icon: 'blades', iconImage: '/art/icons/PcClass_OneHandedSword_Grade1.png', role: 'Precision & discipline', description: 'A study in precision, from shield-bearing swordplay to twin blades and armored fists.', weapons: [
     weapon('One-handed Sword','sword','Soldier','Knight','Royal Knight','Crusader','Awakening: Crusader'),
     weapon('Twin Sword','blades','Dualsword','Slayer','Mad Slayer','Bloody Enforcer','Awakening: Bloody Enforcer'),
     weapon('Gauntlet','fist','Breaker','Striker','Ascended Striker','Ultimate Martialist','Awakening: Ultimate Martialist'),
   ] },
   { name: 'HUNTER', art: 'hunter', image: '/art/StormHawkEye-Male.webp', icon: 'bow', role: 'Instinct & agility', description: 'Stalk the shadows. Explore the Hunter’s bow, dagger and rapier paths.', weapons: [
     weapon('Bow','bow','Archer','Sniper','Phantom Sniper','Storm Hawkeye','Awakening: Storm Hawkeye'),
-    weapon('Dagger','dagger','Rouge','Assassin','Shadow Assassin','Soul Reaper','Awakening: Soul Reaper'),
+    weapon('Dagger','dagger','Rogue','Assassin','Shadow Assassin','Soul Reaper','Awakening: Soul Reaper'),
     weapon('Rapier','spear','Fencer','Chaser','Dread Chaser','Prime Savior','Awakening: Prime Savior'),
   ] },
-  { name: 'WITCH', art: 'witch', image: '/art/MysticLuminary-Female.webp', icon: 'spark', role: 'Mystery & magic', description: 'An enigmatic figure with three distinct arcane instruments: staff, wand and orb.', weapons: [
+  { name: 'WITCH', art: 'witch', image: '/art/MysticLuminary-Female.webp', icon: 'spark', iconImage: '/art/icons/PcClass_MagicStaff_Grade1.png', role: 'Mystery & magic', description: 'An enigmatic figure with three distinct arcane instruments: staff, wand and orb.', weapons: [
     weapon('Staff','staff','Professor','Mage','Archmage','Grand Wizard','Awakening: Grand Wizard'),
     weapon('Wand','wand','Scholar','Cleric','Saint Cleric','Divine Priest','Awakening: Divine Priest'),
     weapon('Orb','orb','Hexer','Trickster','Illusion Trickster','Mystic Luminary','Awakening: Mystic Luminary'),
   ] },
-  { name: 'GUNNER', art: 'gunner', image: '/art/MightyDemolisher-Male.webp', icon: 'cannon', role: 'Fire & force', description: 'A bronze-clad artillery specialist whose path revolves around the cannon.', weapons: [
-    weapon('Cannon','cannon','Cannoner','Blaster','Tactical Blaster','Might Demolisher','Awakening: Mighty Demolisher'),
+  { name: 'GUNNER', art: 'gunner', image: '/art/MightyDemolisher-Male.webp', icon: 'cannon', iconImage: '/art/icons/PcClass_Cannon_Grade1.png', role: 'Fire & force', description: 'A bronze-clad artillery specialist whose path revolves around the cannon.', weapons: [
+    weapon('Cannon','cannon','Cannoner','Blaster','Tactical Blaster','Mighty Demolisher','Awakening: Mighty Demolisher'),
   ] },
 ]
 export const featuredWeaponByFamily: Record<string,string> = {
@@ -168,16 +159,16 @@ export const familyIconImage = (family: ClassFamily) => family.iconImage ?? fami
 
 export type Story = { slug: string; category: string; title: string; summary: string; art: string; image?: string; date?: string; startsAt?: string; endsAt?: string; requirements?: string; rewards?: string }
 export const guides: Story[] = [
-  {slug:'first-steps', category:'Beginner', title:'Your first steps', summary:'Start by browsing the five class families, then explore the paths tied to each weapon.', art:'citadel'},
-  {slug:'class-families', category:'Characters', title:'The five class families', summary:'Compare Warrior, Swordman, Hunter, Witch and Gunner in the class compendium.', art:'warrior'},
-  {slug:'weapon-progression', category:'Weapons', title:'Weapon progression explained', summary:'Select a weapon to view its five supplied stages, ending with Awakening.', art:'battle'},
-  {slug:'gear-index', category:'Equipment', title:'Equipment index', summary:'Official equipment and item entries are not yet available.', art:'gunner'},
-  {slug:'item-catalog', category:'Items', title:'Item catalog', summary:'The catalog will be populated when official item information is available.', art:'swordman'},
-  {slug:'bestiary', category:'Monsters', title:'Bestiary', summary:'Official creature profiles are not yet available. Artwork is conceptual.', art:'dragon'},
+  {slug:'first-steps', category:'Beginner', title:'Your first steps', summary:'Start by browsing the five class families, then explore the paths tied to each weapon.', art:'twin'},
+  {slug:'class-families', category:'Characters', title:'The five class families', summary:'Compare Warrior, Swordman, Hunter, Witch and Gunner in the class compendium.', art:'citadel'},
+  {slug:'weapon-progression', category:'Weapons', title:'Weapon progression explained', summary:'Select a weapon to view its five supplied stages, ending with Awakening.', art:'spear'},
+  {slug:'gear-index', category:'Equipment', title:'Equipment index', summary:'Official equipment and item entries are not yet available.', art:'shield'},
+  {slug:'item-catalog', category:'Items', title:'Item catalog', summary:'The catalog will be populated when official item information is available.', art:'gunner'},
+  {slug:'bestiary', category:'Monsters', title:'Bestiary', summary:'Official creature profiles are not yet available.', art:'wand'},
   {slug:'portal-tutorial', category:'Tutorials', title:'Using the class compendium', summary:'Select a family icon, choose one of its weapons, then select a stage or skill preview.', art:'hunter'},
   {slug:'portal-tips', category:'Gameplay Tips', title:'Find the information you need', summary:'Use guide categories for focused results or search for a specific weapon progression.', art:'witch'},
 ]
 export const features = [
-  ['PvP Combat','battle'], ['PvE Gameplay','dragon'], ['Guild Wars','battle'], ['Dungeons','dragon'],
-  ['World Bosses','dragon'], ['Exploration','citadel'], ['Multiplayer','citadel'], ['Character Progression','warrior'],
+  ['PvP Combat','duel'], ['PvE Gameplay','rapier'], ['Guild Wars','battle'], ['Dungeons','dagger'],
+  ['World Bosses','dragon'], ['Exploration','hunter'], ['Multiplayer','citadel'], ['Character Progression','orb'],
 ]

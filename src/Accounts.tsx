@@ -64,7 +64,7 @@ export function AccountForm({path,setSession,go,modal=false,onClose}: {path:stri
         <button disabled={busy} className={primary}>{t(busy?'Validating…':reset?'Send request':title)}<Icon name="arrow" size={16}/></button>
       </form>}
       {message&&<p role={success?'status':'alert'} className={`mt-5 border border-line p-3 ${success?'text-gold':'text-[#ffa995]'}`}>{t(message)}</p>}
-      {success&&!reset&&<button onClick={()=>{onClose?.();go('/account')}} className={`${primary} mt-4`}>{t('Continue')} <Icon name="arrow" size={16}/></button>}
+      {success&&!reset&&<button onClick={()=>go('/account')} className={`${primary} mt-4`}>{t('Continue')} <Icon name="arrow" size={16}/></button>}
       <a href={register||reset?'/login':'/register'} className={`${goldLink} mt-3`}>{t(register||reset?'Login':'Register')} <Icon name="chevron" size={14}/></a>
     </div>
   if(modal)return <dialog ref={dialog} aria-label={t(title)} onCancel={event=>{event.preventDefault();onClose?.()}} onClick={event=>{if(event.target===event.currentTarget)onClose?.()}} className="m-auto max-h-[90vh] w-[min(92vw,560px)] overflow-y-auto border border-[#766344] bg-[#111113] p-0 text-ivory shadow-2xl backdrop:bg-black/80">
@@ -78,6 +78,7 @@ export function AccountForm({path,setSession,go,modal=false,onClose}: {path:stri
   </section>
 }
 const sections=[['Overview','/account','user'],['Player profile','/account/profile','shield'],['Account information','/account/information','mail'],['Account security','/account/security','lock'],['Password management','/account/password','lock'],['Linked accounts','/account/linked','globe'],['Account settings','/account/settings','spark'],['Characters','/characters','blades']]
+export const accountPaths=sections.map(([,to])=>to)
 export function Dashboard({path,session,setSession,go}: {path:string;session:string;setSession:(s:string)=>void;go:(to:string)=>void}) {
   const t=useText()
   const section=sections.find(([,to])=>to===path)

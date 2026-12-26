@@ -5,7 +5,7 @@ import { families, type ClassFamily, type Weapon } from './data'
 export type ManagedStory = Story & { image?: string }
 export type ShopProduct = { id: string; name: string; description: string; price: string; image?: string }
 export const siteArtwork = [
-  { id: 'logo', label: 'CROWS GLOBAL logo' },
+  { id: 'logo', label: 'CROWSA logo' },
   { id: 'hero', label: 'Landing page and hero artwork' },
   { id: 'community', label: 'Community section' },
   { id: 'battle', label: 'Battle, events, and rankings artwork' },
@@ -66,9 +66,9 @@ function isWeapon(value: unknown): value is Weapon {
   return typeof value.name === 'string' && typeof value.icon === 'string' &&
     Array.isArray(value.stages) && value.stages.every(stage => typeof stage === 'string') &&
     (value.image === undefined || typeof value.image === 'string') &&
-    (value.stageImages === undefined || Array.isArray(value.stageImages) && value.stageImages.every(image => image === undefined || typeof image === 'string')) &&
-    (value.stageCharacterImages === undefined || Array.isArray(value.stageCharacterImages) && value.stageCharacterImages.every(image => image === undefined || typeof image === 'string')) &&
-    (value.stageCharacterVideos === undefined || Array.isArray(value.stageCharacterVideos) && value.stageCharacterVideos.every(video => video === undefined || typeof video === 'string')) &&
+    (value.stageImages === undefined || Array.isArray(value.stageImages) && value.stageImages.every(image => image == null || typeof image === 'string')) &&
+    (value.stageCharacterImages === undefined || Array.isArray(value.stageCharacterImages) && value.stageCharacterImages.every(image => image == null || typeof image === 'string')) &&
+    (value.stageCharacterVideos === undefined || Array.isArray(value.stageCharacterVideos) && value.stageCharacterVideos.every(video => video == null || typeof video === 'string')) &&
     (value.skillPreviews === undefined || Array.isArray(value.skillPreviews) && value.skillPreviews.every(video => typeof video === 'string')) &&
     (value.skills === undefined || Array.isArray(value.skills) && value.skills.every(skill => isRecord(skill) && typeof skill.name === 'string' && (skill.image === undefined || typeof skill.image === 'string')))
 }

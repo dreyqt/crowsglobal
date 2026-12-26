@@ -1,7 +1,7 @@
 import type { PointerEvent, ReactNode } from 'react'
 
-/** Tilts its child towards the mouse. Touch and reduced-motion visitors get a still card. */
-export default function TiltCard({ children }: { children: ReactNode }) {
+/** Tilts its child towards the mouse. Touch and reduced-motion visitors get a still card. Wide cards turn less. */
+export default function TiltCard({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   function tilt(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== 'mouse') return
     const box = event.currentTarget.getBoundingClientRect()
@@ -12,5 +12,5 @@ export default function TiltCard({ children }: { children: ReactNode }) {
     event.currentTarget.style.removeProperty('--tilt-x')
     event.currentTarget.style.removeProperty('--tilt-y')
   }
-  return <div className="tilt-card" onPointerMove={tilt} onPointerLeave={reset}>{children}</div>
+  return <div className={`tilt-card ${wide ? 'tilt-wide' : ''}`} onPointerMove={tilt} onPointerLeave={reset}>{children}</div>
 }
